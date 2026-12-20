@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#05060d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='14' fill='%2300f0ff'/%3E%3Cg stroke='%2300f0ff' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6'/%3E%3C/g%3E%3C/svg%3E">
-<script id="live" type="application/json">{"updated": "2026-12-20T10:17+02:00", "btc": 46627, "diff": 134.68, "fees": 1.1, "zec": 670.5, "znet": 39.3, "rate": 45.22, "note": "Автооновлення: mempool.space, CoinGecko, Blockchair, НБУ"}</script>
+<script id="live" type="application/json">{"updated": "2026-12-20T10:26+02:00", "btc": 46509, "diff": 134.68, "fees": 1.1, "zec": 669.1, "znet": 39.3, "rate": 45.22, "note": "Автооновлення: mempool.space, CoinGecko, Blockchair, НБУ"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -289,7 +289,8 @@ footer{padding:30px 0 50px;font-size:14px;color:var(--mute);border-top:1px solid
         <label>Стратегія<select id="strat"><option value="1">Продавати щодня</option><option value="0.5">50% щодня, 50% тримати</option><option value="0">Тримати всі монети</option></select></label>
         <label>Комісія пулу, %<input id="pool" type="number" value="2" step="0.5"></label>
         <label>Комісія біржі на продаж, %<input id="xfee" type="number" value="0.2" step="0.05"></label>
-        <label>Податок з доходу, %<input id="tax" type="number" value="23" step="1"></label>
+        <label>Податковий режим<select id="taxm"><option value="net" selected>Фізособа: 23% з прибутку (витрати визнано)</option><option value="gross">Фізособа: 23% з виручки (витрати не визнано)</option><option value="trans">Фізособа: 10% з продажу до 07.2027, далі 23% з виручки</option><option value="llc">ТОВ: 18% з прибутку, амортизація</option></select></label>
+        <label>Ставка податку, %<input id="tax" type="number" value="23" step="1"></label>
         <label>Горизонт, років<input id="years" type="number" value="7" min="1" max="15" step="1"></label>
         <label>Курс, грн за $<input id="rate" type="number" value="42.5" step="0.1"></label>
       </div></fieldset>
@@ -313,6 +314,9 @@ footer{padding:30px 0 50px;font-size:14px;color:var(--mute);border-top:1px solid
   <div class="panel"><svg id="chart" class="chart" role="img" aria-label="Графік накопиченого результату"></svg></div>
   <h3>Розрахунок по роках для активного варіанту</h3>
   <div class="panel scroll"><table id="ytab"></table></div>
+  <h3>Податкові режими для активного варіанту</h3>
+  <div class="panel scroll"><table id="taxtab"></table></div>
+  <p class="note">Закон №10225-д ухвалено 25.11.2026, податкові норми — з 1 липня 2027; до того ДПС оподатковує всю суму продажу. Чи визнають фізособі витрати на електроенергію й обладнання для намайнених монет — закон прямо не каже, тому показано обидва варіанти. Перехідні 10% (5% ПДФО + 5% ВЗ з виручки) — для активів, набутих до набрання чинності, проданих до кінця 2028; модель вважає такими монети, намайнені до липня 2027. Для ТОВ: ASIC амортизуються 3 роки, решта — 10 років, збитки переносяться. Перевірте у податкового консультанта.</p>
 </div></section>
 
 <section id="daily"><div class="w">
@@ -397,7 +401,7 @@ footer{padding:30px 0 50px;font-size:14px;color:var(--mute);border-top:1px solid
     </ul>
     <ul>
       <li><b>Шум — головний конфлікт із сусідами.</b> Повітряний ASIC дає 75–80 дБА, нічна норма біля житла — близько 45 дБА. Для цілодобового варіанту H це критично: потрібні глушники, відстань або гідроохолодження.</li>
-      <li><b>Податки.</b> У розрахунку закладено 23% (18% ПДФО + 5% військовий збір) з доходу від продажу. Режим оподаткування віртуальних активів перевірте у податкового консультанта.</li>
+      <li><b>Податки.</b> Закон про віртуальні активи №10225-д (ухвалено 25.11.2026, податкові норми з 1 липня 2027): фізособа — 18% ПДФО + 5% військовий збір = 23% з річного прибутку, перехідні 5% + 5% = 10% з виручки для активів, набутих до закону, при продажу до кінця 2028; ТОВ — 18% податку на прибуток. Спрощена система (єдиний податок 5%) для операцій з віртуальними активами недоступна. У калькуляторі можна обрати режим і порівняти окупність. Остаточний текст закону звірте з податковим консультантом.</li>
       <li><b>Безпека.</b> LFP-шафи окремо від ASIC, автоматичне пожежогасіння, страхування, відеонагляд і сигналізація.</li>
     </ul>
   </div>
@@ -634,7 +638,7 @@ function readP(){return{btc:num('btc'),diff:num('diff')||1,fees:num('fees')/100,
   zec:num('zec'),znet:num('znet')||1,zecg:num('zecg')/100,znetg:num('znetg')/100,
   pool:num('pool')/100,xfee:num('xfee')/100,strat:parseFloat($('strat').value),rate:num('rate')||1,model:$('model').value,
   aprice:num('aprice'),uprice:num('uprice'),zprice:num('zprice'),panelw:num('panelw')||620,yld:num('yld'),pvw:num('pvw'),bos:num('bos'),
-  batc:num('batc'),gridc:num('gridc'),pe:num('pe'),expl:num('expl'),tax:num('tax')/100,years:Math.max(1,Math.min(15,Math.round(num('years'))||7))}}
+  batc:num('batc'),gridc:num('gridc'),pe:num('pe'),expl:num('expl'),tax:num('tax')/100,taxm:$('taxm').value,years:Math.max(1,Math.min(15,Math.round(num('years'))||7))}}
 
 const priceOf=(mk,p)=>mk==='s19j'?p.uprice:mk==='z15p'?p.zprice:mk===p.model?p.aprice:MOD[mk].p;
 // coins per unit per day and coin price at month t (0 = Jan 2027)
@@ -691,14 +695,18 @@ function econ(v,p,mk,none,s=p.strat){
   const b=build(v,p,mk,none);
   const sA=sim(b,p,'mine'),sB=v.grid?sim(b,p,'exp'):null;
   const opex=600+.01*b.pv+.05*b.asic+.005*b.capex+(v.grid?300:0);
-  let cash=-b.capex,kept=0,pay=null;const ser=[-b.capex],yrs=[],mon=[];
+  let cash=-b.capex,kept=0,pay=null,carry=0;const ser=[-b.capex],yrs=[],mon=[],TM=p.taxm||'net';
   for(let t=0;t<180;t++){
     const cm=t%12,Y=Math.floor(t/12),d=coinDay(mk,p,t),ck=coinsKWh(mk,p,t),vm=ck*d.pr;
     let e=sA[cm],rm=e.mine*vm,re=e.exp*p.pe;
     if(sB){const e2=sB[cm];if(e2.mine*vm+e2.exp*p.pe>rm+re){e=e2;rm=e2.mine*vm;re=e2.exp*p.pe}}
     if(none)rm=0;
     const coins=none?0:e.mine*ck,sold=coins*s*d.pr*(1-p.xfee);kept+=coins*(1-s);
-    const net=sold+re-opex/12,tx=net>0?net*p.tax:0;cash+=net-tx;
+    const net=sold+re-opex/12;let tx=0;
+    if(TM==='gross'||TM==='trans'){tx=(sold+re)*p.tax;if(TM==='trans'&&t<6)tx=sold*.10+re*p.tax}
+    else{let base=net-(TM==='llc'?(t<36?b.asic/36:0)+(t<120?(b.capex-b.asic)/120:0):0);
+      if(base<0)carry-=base;else{const u=Math.min(carry,base);carry-=u;base-=u;tx=base*p.tax}}
+    cash+=net-tx;
     const pos=cash+kept*d.pr*(1-p.xfee)*(1-p.tax);
     if(t<12)mon.push(e);
     if(!yrs[Y])yrs[Y]={rm:0,re:0,op:0,tx:0,net:0,pos:0,coins:0,kept:0,vk:0};
@@ -774,6 +782,10 @@ function render(){
   const e=r.e1;
   $('enote').textContent=`За рік: виробіток ${fx(e.pv/1000,1)} МВт·год; у ASIC ${fx(e.mine/1000,1)}, у мережу ${fx(e.exp/1000,1)}, втрачено ${fx(e.cut/1000,1)}. ASIC працюють на ${fx(r.util*100,0)}% цілодобової потужності (≈${fx(r.util*24,1)} год/добу).`;
   let rows='';for(let y=0;y<p.years;y++){const a=r.yrs[y];rows+=`<tr><td>${2027+y}</td><td>$${fx(a.vk,3)}</td><td>${fx(a.coins,coin.t==='BTC'?3:1)} ${coin.t}</td><td>${usd(a.rm)}</td><td>${usd(a.re)}</td><td>${usd(-a.op)}</td><td>${usd(-a.tx)}</td><td>${sn(a.net)}</td><td>${fx(a.kept,coin.t==='BTC'?3:1)}</td><td>${sn(a.pos)}</td></tr>`}
+  const TMN={net:'Фізособа: 23% з прибутку',gross:'Фізособа: 23% з виручки',trans:'Фізособа: перехідні 10%, далі 23% з виручки',llc:'ТОВ: 18% з прибутку'};
+  $('taxtab').innerHTML=`<thead><tr><th>Режим</th><th>Податок за 1-й рік</th><th>Потік 1-го року після податку</th><th>Позиція через ${p.years} р.</th><th>Окупність</th></tr></thead><tbody>`+
+    Object.keys(TMN).map(m=>{const q=m===p.taxm?r:econ(v,{...p,taxm:m,tax:m==='llc'?.18:.23},b.mk);
+      return `<tr${m===p.taxm?' style="color:var(--cy)"':''}><td>${TMN[m]}${m===p.taxm?' ●':''}</td><td>${usd(q.y1.tx)}</td><td>${sn(q.y1.net)}</td><td>${sn(q.ser[p.years*12])}</td><td>${payTxt(q.pay)}</td></tr>`}).join('')+'</tbody>';
   $('ytab').innerHTML=`<thead><tr><th>Рік</th><th>$ за кВт·год у ASIC</th><th>Намайнено</th><th>Вартість монет</th><th>Продаж енергії</th><th>Експлуатація</th><th>Податок</th><th>Грошовий потік</th><th>Монет на руках</th><th>Позиція з вкладенням</th></tr></thead><tbody>${rows}</tbody>`;
   // daily
   const d0=coinDay(b.mk,p,0),ck0=coinsKWh(b.mk,p,0),avgK=e.mine/365,dc=avgK*ck0,dv=dc*d0.pr*(1-p.xfee);
@@ -875,7 +887,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-v]');if(t)
     ['btcg','diffg','zecg','znetg'].forEach((id,i)=>$(id).value=S[i]);
     document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b===pr));render()}
   const tt=e.target.closest('[data-t]');if(tt){$('ctar').value=tt.dataset.t;renderCalc()}});
-$('inp').addEventListener('input',e=>{if(e.target.id==='model')$('aprice').value=MOD[e.target.value].p;render()});
+$('inp').addEventListener('input',e=>{if(e.target.id==='model')$('aprice').value=MOD[e.target.value].p;if(e.target.id==='taxm')$('tax').value=e.target.value==='llc'?18:23;render()});
 $('cinp').addEventListener('input',e=>{if(e.target.id==='cmodel')$('cprice').value=MOD[e.target.value].p;renderCalc()});
 try{const s=JSON.parse(localStorage.getItem('solarmine3-inp')||'null');if(s)s.forEach(([id,v])=>{if($(id))$(id).value=v})}catch(e){}
 // ---------- live market data (hourly republish fills the #live block) ----------
