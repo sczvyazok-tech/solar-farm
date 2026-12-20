@@ -26,14 +26,18 @@ jobs:
       - name: Оновити курси в index.html
         run: python -I update_live.py index.html
 
+      - name: Оновити погодинні ціни РДН
+        continue-on-error: true
+        run: python -I update_rdn.py index.html rdn_data.json
+
       - name: Зберегти зміни
         run: |
-          if git diff --quiet; then
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
             echo "Без змін"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
+          git add index.html rdn_data.json
           git commit -m "Оновлення ринкових даних $(date -u +'%Y-%m-%d %H:%M') UTC"
           git push
