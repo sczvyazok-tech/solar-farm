@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сонячна майнінг-ферма на 16 сотках</title>
+<meta name="description" content="Проєкт наземної сонячної електростанції на ділянці 16 соток для майнінгу біткоїна і Zcash: 3D-модель, вісім варіантів, калькулятор майнінгу, гранти і кредити, графік монтажу і кошторис у PDF. Курси оновлюються щогодини.">
+<meta property="og:title" content="Сонячна майнінг-ферма на 16 сотках">
+<meta property="og:description" content="Проєкт наземної сонячної електростанції на ділянці 16 соток для майнінгу біткоїна і Zcash: 3D-модель, вісім варіантів, калькулятор майнінгу, гранти і кредити, графік монтажу і кошторис у PDF. Курси оновлюються щогодини.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05060d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='14' fill='%2300f0ff'/%3E%3Cg stroke='%2300f0ff' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6'/%3E%3C/g%3E%3C/svg%3E">
+<script id="live" type="application/json">{"updated": "2026-12-20T10:03+02:00", "btc": 46531, "diff": 134.68, "fees": 1.1, "zec": 667.5, "znet": 39.5, "rate": 45.22, "note": "Автооновлення: mempool.space, CoinGecko, Blockchair, НБУ"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05060d;--sf:rgba(16,20,38,.72);--sf2:rgba(10,13,26,.85);--ink:#eaf6ff;--mute:#8a96b8;--line:rgba(0,240,255,.16);--line2:rgba(0,240,255,.32);
+--cy:#00f0ff;--mg:#ff2bd6;--acc:#ff9f1c;--zec:#ffd60a;--neg:#ff4d6d;--pos:#00f0ff;--r:22px}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 "Exo 2",system-ui,sans-serif;overflow-x:clip;font-feature-settings:"tnum";
+background:radial-gradient(900px 600px at 8% -5%,rgba(0,240,255,.16),transparent 60%),radial-gradient(800px 600px at 100% 30%,rgba(255,43,214,.12),transparent 60%),
+linear-gradient(rgba(0,240,255,.04) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(0,240,255,.04) 1px,transparent 1px) 0 0/44px 44px,var(--bg);background-attachment:fixed}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:84px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:Orbitron,"Exo 2",sans-serif;font-weight:700;letter-spacing:.01em}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.08;margin:0 0 14px;text-shadow:0 0 18px rgba(0,240,255,.45)}
+h1 span{color:var(--cy)}
+h2{font-size:clamp(22px,2.8vw,32px);line-height:1.15;margin:0 0 14px;text-shadow:0 0 14px rgba(0,240,255,.3)}
+h3{font-size:17px;margin:26px 0 10px;font-weight:600;color:var(--cy)}
+p{max-width:70ch}a{color:var(--cy)}
+.note{font-size:13.5px;color:var(--mute)}
+.topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 0 0}
+.logo{font-family:Orbitron,sans-serif;font-size:14px;color:var(--mute);letter-spacing:.06em}
+.logo b{color:var(--cy);text-shadow:0 0 10px var(--cy)}
+.views{display:flex;gap:6px;padding:5px;border:1px solid var(--line2);border-radius:30px;background:var(--sf2);box-shadow:0 0 18px rgba(0,240,255,.12)}
+.views a{min-height:42px;display:flex;align-items:center;padding:0 18px;border-radius:24px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px}
+.views a[aria-current=page]{background:var(--cy);color:#02121a;box-shadow:0 0 18px var(--cy)}
+header.hero{padding:26px 0 22px}
+.lead{font-size:18px;color:var(--mute);margin:0 0 22px;max-width:64ch}.lead b{color:var(--ink);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
+.kpi{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:14px 16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.kpi small{display:block;color:var(--mute);font-size:13px}.kpi b{font-size:24px;font-weight:700;letter-spacing:-.01em}.kpi i{display:block;font-style:normal;font-size:13px;color:var(--mute)}
+.kpi.btc b{color:var(--acc);text-shadow:0 0 12px rgba(255,159,28,.55)}.kpi.zec b{color:var(--zec);text-shadow:0 0 12px rgba(255,214,10,.5)}.kpi.cy b{color:var(--cy);text-shadow:0 0 12px rgba(0,240,255,.5)}.kpi.mg b{color:var(--mg);text-shadow:0 0 12px rgba(255,43,214,.5)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;padding:6px;background:var(--sf2);border:1px solid var(--line);border-radius:26px;margin:0 0 14px}
+.seg button{font:inherit;font-size:14.5px;min-height:44px;padding:0 14px;border-radius:20px;border:1px solid transparent;background:transparent;color:var(--mute);cursor:pointer;display:flex;align-items:center;gap:8px}
+.seg button i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.seg button[aria-pressed=true]{color:var(--ink);border-color:var(--cy);box-shadow:0 0 14px rgba(0,240,255,.35),inset 0 0 12px rgba(0,240,255,.15)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--mg);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px}
+@media(max-width:920px){.stage{grid-template-columns:minmax(0,1fr)}}
+#view{position:relative;height:max(420px,58vh);background:#070b1a;border:1px solid var(--line2);border-radius:28px;overflow:hidden;touch-action:none;box-shadow:0 0 40px rgba(0,240,255,.14)}
+#view canvas{display:block}
+#labels{position:absolute;inset:0;pointer-events:none}
+.lb{position:absolute;left:0;top:0;background:rgba(6,10,24,.8);border:1px solid var(--line2);color:var(--ink);font-size:12.5px;line-height:1.25;padding:4px 9px;border-radius:12px;white-space:nowrap;box-shadow:0 0 10px rgba(0,240,255,.2)}
+.lb.c{background:none;border:0;box-shadow:none;font-family:Orbitron,sans-serif;font-size:14px;color:var(--mg);text-shadow:0 0 8px var(--mg)}
+.vctl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:13.5px;background:rgba(6,10,24,.75);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:8px 14px;border-radius:20px}
+.vctl label{display:flex;gap:8px;align-items:center}
+.vctl select{min-height:36px;padding:2px 10px;font-size:14px;width:auto}
+.vctl input[type=range]{width:150px;accent-color:var(--mg);min-height:30px;padding:0;border:0;background:none;box-shadow:none}
+.vctl .hint{color:var(--mute)}
+#loadmsg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+.side,.panel,.card,fieldset{background:var(--sf);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.side{padding:18px}
+.side h3{margin:0;font-size:21px;color:var(--ink)}
+.side .coin{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:20px;margin-top:6px;font-weight:600}
+.side dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:14px 0;font-size:14.5px}
+.side dt{color:var(--mute)}.side dd{margin:0;text-align:end;font-weight:500}
+.side .pay{font-family:Orbitron,sans-serif;font-size:28px;color:var(--cy);text-shadow:0 0 14px rgba(0,240,255,.6)}
+.side p{font-size:14px;color:var(--mute);margin:10px 0 0}
+.navbar{position:sticky;top:0;z-index:5;background:rgba(5,6,13,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);margin-top:22px}
+@media(max-width:900px){.navbar{position:static}}
+nav.scroll{display:flex;gap:4px;padding:10px 20px;white-space:nowrap}
+nav.scroll a{color:var(--mute);text-decoration:none;padding:9px 14px;border-radius:20px;font-size:14px}
+nav.scroll a:hover{color:var(--cy);background:rgba(0,240,255,.08)}
+section{padding:54px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:14px}
+.card{padding:16px;cursor:pointer;text-align:start;font:inherit;color:inherit;transition:box-shadow .2s,border-color .2s}
+.card:hover{border-color:var(--line2);box-shadow:0 0 22px rgba(0,240,255,.15)}
+.card[aria-pressed=true]{border-color:var(--cy);box-shadow:0 0 24px rgba(0,240,255,.35),inset 0 0 20px rgba(0,240,255,.08)}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{font-size:12.5px;padding:2px 10px;border-radius:20px;font-weight:600}
+.card h3{margin:8px 0 2px;font-size:19px;color:var(--ink)}
+.card dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:12px 0 0;font-size:14px}
+.card dt{color:var(--mute)}.card dd{margin:0;text-align:end}
+.card .big{font-family:Orbitron,sans-serif;font-size:18px;color:var(--cy);text-shadow:0 0 10px rgba(0,240,255,.5)}
+.bars{display:grid;gap:10px;margin-top:10px}
+.bar{display:grid;grid-template-columns:190px minmax(0,1fr) 110px;gap:12px;align-items:center;font-size:14px}
+.bar .t{height:10px;background:rgba(255,255,255,.06);border-radius:10px;position:relative;overflow:hidden}
+.bar .t span{position:absolute;inset:0 auto 0 0;border-radius:10px}
+.bar .v{text-align:end}
+@media(max-width:600px){.bar{grid-template-columns:96px minmax(0,1fr) 84px;font-size:13px}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:24px;align-items:start}
+.panel{padding:16px}
+fieldset{padding:12px 14px 14px;margin:0 0 12px}
+legend{font-weight:600;font-size:14px;padding:0 8px;color:var(--cy)}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.f label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:6px 12px;background:rgba(3,6,16,.9);color:var(--ink);border:1px solid var(--line2);border-radius:14px;width:100%}
+input:focus,select:focus{border-color:var(--cy);box-shadow:0 0 12px rgba(0,240,255,.35)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chips button{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border:1px solid var(--line2);color:var(--ink);background:var(--sf2);border-radius:24px;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--mg);color:var(--mg);box-shadow:0 0 14px rgba(255,43,214,.4)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:end}
+th:first-child,td:first-child{text-align:start}
+th{color:var(--mute);font-weight:500;font-size:13px}
+tr.tot td{font-weight:700;border-top:1px solid var(--cy);color:var(--cy)}
+tr.on td{background:rgba(0,240,255,.06)}
+td.best{color:var(--mg);font-weight:700;text-shadow:0 0 8px rgba(255,43,214,.6)}
+.neg{color:var(--neg)}.pos{color:var(--pos)}
+.months{display:grid;gap:7px;font-size:13.5px}
+.mrow{display:grid;grid-template-columns:36px minmax(0,1fr) 100px;gap:10px;align-items:center}
+.mrow .t{display:flex;height:10px;background:rgba(255,255,255,.06);border-radius:10px;overflow:hidden}
+.mrow .t span{height:100%}
+.mrow .v{text-align:end}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--mute);margin:8px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
+svg.chart{width:100%;height:320px;display:block}
+.cg{stroke:rgba(0,240,255,.1)}.cz{stroke:rgba(255,43,214,.55)}.ct{fill:var(--mute);font-size:12px}
+.steps{display:grid}
+.step{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.step b{color:var(--cy)}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr);gap:2px}}
+ul{padding-inline-start:20px;max-width:75ch}li{margin:5px 0}li::marker{color:var(--cy)}
+.verdict{border-left:3px solid var(--mg);border-radius:3px;padding:4px 0 4px 16px;font-size:18px;max-width:80ch;box-shadow:-6px 0 14px -8px var(--mg)}
+.daily{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin:12px 0}
+.daily .kpi b{font-size:22px}
+#scheme svg{min-width:760px;width:100%;height:auto;display:block}
+.sv-b{fill:rgba(8,12,28,.9);stroke:var(--cy);stroke-width:1.2}.sv-t{fill:var(--ink);font-size:14px;font-weight:600}.sv-s{fill:var(--mute);font-size:12px}
+.sv-dc{stroke:#ffd60a;stroke-width:2;fill:none;filter:drop-shadow(0 0 3px #ffd60a)}.sv-ac{stroke:var(--mg);stroke-width:2;fill:none;filter:drop-shadow(0 0 3px #ff2bd6)}.sv-d{stroke:var(--mute);stroke-width:1.5;fill:none;stroke-dasharray:6 5}
+.sv-pv{fill:#0d1a3e;stroke:var(--cy)}.sv-bus{stroke:var(--mg);stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 4px #ff2bd6)}
+.ckpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.ckpis .kpi b{font-size:22px}
+[hidden]{display:none!important}
+.chat{display:grid;grid-template-rows:minmax(0,1fr) auto auto auto;height:min(78vh,820px);padding:0;overflow:hidden}
+.msgs{overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:min(86%,760px);padding:12px 16px;border-radius:20px;white-space:pre-wrap;line-height:1.55;overflow-wrap:anywhere}
+.msg.u{align-self:flex-end;background:rgba(0,240,255,.12);border:1px solid var(--line2);border-bottom-right-radius:6px}
+.msg.a{align-self:flex-start;background:rgba(255,43,214,.07);border:1px solid rgba(255,43,214,.3);border-bottom-left-radius:6px}
+.msg.a b{color:var(--cy)}
+.msg.e{align-self:center;color:var(--neg);font-size:14px;border:1px solid var(--neg)}
+.msg .src{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;white-space:normal}
+.msg .src a{font-size:12.5px;padding:3px 10px;border:1px solid var(--line2);border-radius:14px;text-decoration:none}
+.sugg{display:flex;gap:8px;padding:0 18px 10px;overflow-x:auto}
+.sugg button{flex:none;font:inherit;font-size:13.5px;min-height:40px;padding:0 14px;border:1px solid var(--line2);color:var(--ink);background:var(--sf2);border-radius:20px;cursor:pointer}
+.sugg button:hover{border-color:var(--mg);box-shadow:0 0 10px rgba(255,43,214,.35)}
+.chatf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 18px;border-top:1px solid var(--line)}
+.chatf textarea{font:inherit;font-size:16px;resize:none;min-height:52px;padding:12px 14px;background:rgba(3,6,16,.9);color:var(--ink);border:1px solid var(--line2);border-radius:18px}
+.chatf textarea:focus{outline:none;border-color:var(--cy);box-shadow:0 0 12px rgba(0,240,255,.35)}
+.btn{font:inherit;font-weight:600;font-size:15px;min-height:52px;padding:0 22px;border-radius:26px;border:0;background:var(--cy);color:#02121a;cursor:pointer;box-shadow:0 0 18px rgba(0,240,255,.5)}
+.btn.stop{background:var(--mg);box-shadow:0 0 18px rgba(255,43,214,.5)}
+.btn:disabled{opacity:.4;cursor:default;box-shadow:none}
+.chatopts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:0 18px 14px;font-size:14px;color:var(--mute)}
+.chatopts label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.chatopts input{width:20px;height:20px;min-height:0;accent-color:var(--mg)}
+.ghost{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border:1px solid var(--line2);color:var(--ink);background:transparent;border-radius:22px;cursor:pointer}
+.ghost:hover{border-color:var(--mg);color:var(--mg)}
+.toolrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin:0 0 14px}
+.toolrow .chips{margin:0}
+.tright{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.live{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border:1px solid var(--line2);border-radius:22px;background:var(--sf2);color:var(--mute);font:inherit;font-size:13px;cursor:pointer}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy);animation:pulse 2s infinite}
+.live.old i{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.live b{color:var(--ink);font-weight:600}
+@keyframes pulse{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.live i{animation:none}}
+claude-share,claude-comment,claude-people{--claude-color:var(--ink);--claude-background:var(--sf2);--claude-radius:22px;--claude-height:42px}
+.gantt{display:grid;gap:6px;font-size:13.5px;min-width:720px}
+.grow{display:grid;grid-template-columns:250px minmax(0,1fr) 92px;gap:12px;align-items:center}
+.grow .t{position:relative;height:22px;background:repeating-linear-gradient(90deg,rgba(0,240,255,.07) 0 1px,transparent 1px var(--wk,40px));border-radius:11px}
+.grow .t span{position:absolute;top:3px;bottom:3px;border-radius:9px}
+.grow .d{text-align:end;color:var(--mute);font-size:12.5px}
+.ghead{display:grid;grid-template-columns:250px minmax(0,1fr) 92px;gap:12px;color:var(--mute);font-size:12px}
+.ghead .wk{position:relative;height:18px}.ghead .wk i{position:absolute;font-style:normal;transform:translateX(-50%)}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+#pdfmsg{font-size:14px;color:var(--mute)}
+#pdfdoc{position:fixed;left:-12000px;top:0;width:794px;background:#fff;color:#111;font:12.5px/1.45 "Exo 2",Arial,sans-serif;padding:36px 40px}
+#pdfdoc h1{font:700 22px/1.2 "Exo 2",Arial,sans-serif;margin:0 0 4px;color:#111;text-shadow:none}
+#pdfdoc h2{font:700 15px/1.2 "Exo 2",Arial,sans-serif;margin:18px 0 8px;color:#0a5c66;text-shadow:none}
+#pdfdoc table{font-size:11.5px}#pdfdoc th,#pdfdoc td{border-bottom:1px solid #ddd;padding:4px 6px;color:#111}#pdfdoc th{color:#555}
+#pdfdoc tr.tot td{border-top:2px solid #111;color:#111}
+#pdfdoc .gantt{min-width:0;font-size:11px;gap:3px}#pdfdoc .grow,#pdfdoc .ghead{grid-template-columns:200px minmax(0,1fr) 70px;gap:8px}
+#pdfdoc .grow .t{height:14px;background:repeating-linear-gradient(90deg,#e4e8ee 0 1px,transparent 1px var(--wk,40px));border-radius:7px}#pdfdoc .grow .t span{top:2px;bottom:2px;border-radius:5px}
+#pdfdoc .grow .d,#pdfdoc .ghead{color:#555}
+#pdfdoc .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}#pdfdoc .meta div{border:1px solid #ddd;border-radius:8px;padding:6px 8px}#pdfdoc .meta b{display:block;font-size:14px}
+#pdfdoc .small{color:#666;font-size:10.5px}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.path{padding:18px}.path h3{margin:6px 0 4px;color:var(--ink);font-size:20px}
+.path .fit{font-size:13px;color:var(--mute);margin:0 0 10px}
+.path ol{margin:10px 0 0;padding-inline-start:22px;max-width:none}.path li{margin:7px 0}.path li::marker{color:var(--mg);font-weight:700}
+.path li small{display:block;color:var(--mute);font-size:13px}
+.path .pc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;font-size:13.5px}
+.path .pc div{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.path .pc b{display:block;font-size:12.5px;margin-bottom:2px}
+.path .use{margin-top:12px}
+.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px}
+@media(max-width:900px){.fin{grid-template-columns:minmax(0,1fr)}}
+.stackbar{display:flex;height:22px;border-radius:12px;overflow:hidden;margin:12px 0 6px;background:rgba(255,255,255,.05)}
+.stackbar span{height:100%}
+.check{list-style:none;padding:0;columns:2 300px;column-gap:28px}.check li{break-inside:avoid;padding-inline-start:26px;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:.35em;width:14px;height:14px;border-radius:5px;border:1.5px solid var(--cy);box-shadow:0 0 6px rgba(0,240,255,.5)}
+footer{padding:30px 0 50px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="w topbar">
+  <div class="logo"><b>◉</b> SOLAR·HASH · 16 соток</div>
+  <div class="tright"><button type="button" class="live" id="liveb" title="Оновити дані зараз"><i></i><span id="livet">Ринкові дані</span></button></div>
+  <nav class="views" aria-label="Вкладки"><a href="#project" id="tabP">Проєкт СЕС</a><a href="#mining-calc" id="tabC">Калькулятор від розетки</a><a href="#roadmap" id="tabR">План і гранти</a><a href="#build" id="tabB">Монтаж і кошторис</a></nav>
+</div>
+
+<!-- ============ PROJECT VIEW ============ -->
+<div id="vProject">
+<header class="hero w">
+  <h1>Сонячна майнінг-ферма <span>на 16 сотках</span></h1>
+  <p class="lead" id="lead">Наземна СЕС до 139 кВт на ділянці 1600 м², вісім варіантів, 3D-модель і розрахунок окупності за ринковими даними на 20 грудня 2026.</p>
+  <div class="kpis" id="kpis"></div>
+</header>
+
+<div class="w">
+  <div class="seg" id="vtabs" role="group" aria-label="Варіант проєкту"></div>
+  <div class="stage">
+    <div id="view"><div id="loadmsg">Завантаження 3D-моделі…</div><div id="labels"></div>
+      <div class="vctl">
+        <label>Пора року <select id="season"><option value="-23.44">Зима, 21 груд.</option><option value="0" selected>Рівнодення</option><option value="23.44">Літо, 21 черв.</option></select></label>
+        <label>Час <input type="range" id="hour" min="4" max="21" step="0.25" value="11"><span id="hourv">11:00</span></label>
+        <span class="hint">Тягніть — обертання, коліщатко — масштаб</span>
+      </div>
+    </div>
+    <aside class="side" id="side"></aside>
+  </div>
+</div>
+
+<div class="navbar"><nav class="scroll w" aria-label="Розділи">
+  <a href="#variants">Варіанти</a><a href="#calc">Економіка</a><a href="#daily">Щоденна фіксація</a><a href="#asics">Вибір ASIC</a><a href="#scheme-s">Електросхема</a><a href="#plan">Розміщення</a><a href="#equip">Обладнання</a><a href="#law">Дозволи і шум</a><a href="#steps">Етапи</a><a href="#risks">Висновок</a>
+</nav></div>
+
+<section id="variants"><div class="w">
+  <h2>Вісім варіантів: що дає кожен</h2>
+  <p class="note">Натисніть картку — вона стане активною в 3D-моделі, схемі та розрахунку. Цифри перераховуються з полів у розділі «Економіка» і з обраної стратегії продажу.</p>
+  <div class="cards" id="cards"></div>
+  <div class="grid2" style="margin-top:8px">
+    <div><h3>Чиста позиція через <span class="yrs">7</span> років</h3><div class="bars" id="cmpbars"></div></div>
+    <div><h3>Капітальні вкладення</h3><div class="bars" id="capbars"></div></div>
+  </div>
+</div></section>
+
+<section id="calc"><div class="w">
+  <h2>Економіка на сьогодні і прогноз</h2>
+  <div class="toolrow"><div class="chips" role="group" aria-label="Сценарії ринку">
+    <button data-p="bear">Песимістичний</button><button data-p="base" aria-pressed="true">Базовий</button><button data-p="bull">Оптимістичний</button>
+  </div><button type="button" class="ghost" id="resetP">↺ За замовчуванням</button></div>
+  <div class="grid2">
+    <form id="inp" onsubmit="return false">
+      <fieldset><legend>Біткоїн</legend><div class="f">
+        <label>Курс BTC, $<input id="btc" type="number" value="46375" step="100"></label>
+        <label>Складність мережі, T<input id="diff" type="number" value="134.68" step="0.1"></label>
+        <label>Комісії, % від винагороди<input id="fees" type="number" value="1.1" step="0.1"></label>
+        <label>Зміна курсу BTC, %/рік<input id="btcg" type="number" value="15" step="1"></label>
+        <label>Ріст складності, %/рік<input id="diffg" type="number" value="20" step="1"></label>
+      </div></fieldset>
+      <fieldset><legend>Zcash</legend><div class="f">
+        <label>Курс ZEC, $<input id="zec" type="number" value="670" step="5"></label>
+        <label>Хешрейт мережі, GSol/s<input id="znet" type="number" value="35" step="0.5"></label>
+        <label>Зміна курсу ZEC, %/рік<input id="zecg" type="number" value="0" step="1"></label>
+        <label>Ріст хешрейту ZEC, %/рік<input id="znetg" type="number" value="60" step="5"></label>
+      </div></fieldset>
+      <fieldset><legend>Обладнання</legend><div class="f">
+        <label>ASIC для A–D<select id="model"></select></label>
+        <label>Ціна цього ASIC, $<input id="aprice" type="number" value="3200" step="50"></label>
+        <label>Ціна б/у S19j Pro з перевіркою, $<input id="uprice" type="number" value="150" step="10"></label>
+        <label>Ціна Z15 Pro, $<input id="zprice" type="number" value="6900" step="100"></label>
+        <label>Потужність панелі, Вт<input id="panelw" type="number" value="620" step="5"></label>
+        <label>Виробіток, кВт·год/кВт на рік<input id="yld" type="number" value="1200" step="10"></label>
+      </div></fieldset>
+      <fieldset><legend>Будівництво і мережа</legend><div class="f">
+        <label>Модулі, $/Вт<input id="pvw" type="number" value="0.11" step="0.01"></label>
+        <label>Решта СЕС під ключ, $/Вт<input id="bos" type="number" value="0.27" step="0.01"></label>
+        <label>Акумулятори LFP, $/кВт·год<input id="batc" type="number" value="170" step="5"></label>
+        <label>Приєднання до мережі, $<input id="gridc" type="number" value="12000" step="500"></label>
+        <label>Продаж у мережу, $/кВт·год<input id="pe" type="number" value="0.085" step="0.005"></label>
+        <label>Ліміт експорту (C), кВт<input id="expl" type="number" value="60" step="5"></label>
+      </div></fieldset>
+      <fieldset><legend>Продаж монет і фінанси</legend><div class="f">
+        <label>Стратегія<select id="strat"><option value="1">Продавати щодня</option><option value="0.5">50% щодня, 50% тримати</option><option value="0">Тримати всі монети</option></select></label>
+        <label>Комісія пулу, %<input id="pool" type="number" value="2" step="0.5"></label>
+        <label>Комісія біржі на продаж, %<input id="xfee" type="number" value="0.2" step="0.05"></label>
+        <label>Податок з доходу, %<input id="tax" type="number" value="23" step="1"></label>
+        <label>Горизонт, років<input id="years" type="number" value="7" min="1" max="15" step="1"></label>
+        <label>Курс, грн за $<input id="rate" type="number" value="42.5" step="0.1"></label>
+      </div></fieldset>
+      <p class="note">Ринкові цифри підставляються автоматично і оновлюються щогодини (дата — у верхньому правому куті); кнопка «За замовчуванням» повертає саме їх. Халвінг BTC — квітень 2028, Zcash — листопад 2028; майнери ZEC отримують 80% винагороди блоку (1,25 ZEC). Ціни ASIC і СЕС орієнтовні. LFP-акумулятор розраховано на ~6000 циклів.</p>
+    </form>
+    <div>
+      <div class="panel">
+        <h3 id="dtitle" style="margin-top:0">Кошторис</h3>
+        <table class="stack" id="capex"></table>
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <h3 style="margin-top:0">Енергія по місяцях, перший рік</h3>
+        <div class="legend"><span><i style="background:var(--acc)"></i>у ASIC</span><span><i style="background:var(--cy)"></i>у мережу</span><span><i style="background:#3a4466"></i>втрачено</span></div>
+        <div class="months" id="months"></div>
+        <p class="note" id="enote"></p>
+      </div>
+    </div>
+  </div>
+  <h3>Накопичений результат усіх варіантів</h3>
+  <div class="legend" id="clegend"></div>
+  <div class="panel"><svg id="chart" class="chart" role="img" aria-label="Графік накопиченого результату"></svg></div>
+  <h3>Розрахунок по роках для активного варіанту</h3>
+  <div class="panel scroll"><table id="ytab"></table></div>
+</div></section>
+
+<section id="daily"><div class="w">
+  <h2>Щоденна фіксація: продаємо намайнене щодня</h2>
+  <div class="grid2">
+    <div>
+      <p>Пул виплачує винагороду раз на добу. При стратегії «продавати щодня» виплата одразу конвертується в долари або гривні: ви отримуєте середню ціну за рік, не ризикуєте падінням монети, а податок сплачується одразу.</p>
+      <ul>
+        <li><b>Як налаштувати:</b> пул з виплатою FPPS раз на добу → депозитна адреса на біржі → автоматичний ринковий ордер або щоденний продаж вручну → виведення на картку раз на тиждень.</li>
+        <li><b>Для Zcash</b> виплати беріть на прозору t-адресу: частина бірж не приймає приватні z-адреси, а в деяких країнах ZEC обмежено. Біржу перевірте заздалегідь.</li>
+        <li><b>Облік:</b> щоденна виписка «монети → курс → сума» — готова база для податкового обліку.</li>
+        <li><b>Утримання</b> вигідне лише тоді, коли курс росте швидше за ріст мережі. Порівняння — у таблиці праворуч.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="daily" id="dailyk"></div>
+      <div class="panel scroll"><table id="stab"></table></div>
+    </div>
+  </div>
+  <h3>Дохід на день по місяцях для активного варіанту (за сьогоднішнім курсом)</h3>
+  <div class="months" id="dmonths"></div>
+</div></section>
+
+<section id="asics"><div class="w">
+  <h2>Яке залізо ставити під сонце</h2>
+  <p>Від сонця ASIC працює в середньому лише 4–5 годин на добу повної потужності. Тому окупність визначає ціна заліза на кіловат, а не тільки ефективність. Нижче — та сама СЕС активного варіанту з різними майнерами.</p>
+  <div class="panel scroll"><table id="atab"></table></div>
+  <p class="note">Б/у S19j Pro: оптові партії продавались у листопаді 2026 по ~$38, поштучно з перевіркою — $150–240. Z15 Pro: $6 900–12 700 у різних продавців.</p>
+</div></section>
+
+<section id="scheme-s"><div class="w">
+  <h2>Однолінійна електрична схема</h2>
+  <div class="panel scroll" id="scheme"></div>
+  <ul id="schemeNotes"></ul>
+</div></section>
+
+<section id="plan"><div class="w">
+  <h2>Розміщення на ділянці 40 × 40 м</h2>
+  <div class="grid2">
+    <ul>
+      <li><b>Ряди схід–захід</b>, панелі на південь під кутом 30°. Оптимум для 48–50° пн. ш. ~35°, але 30° зменшує взаємозатінення і вітрове навантаження при втраті ~1% виробітку.</li>
+      <li><b>Стіл 2P</b>: дві панелі 2382 × 1134 мм вертикально, 28 у ряд — 56 панелей, 34,7 кВт на ряд. Нижній край 0,6 м, верхній ~3,0 м.</li>
+      <li><b>Крок рядів 8 м</b>: максимум 4 ряди (224 панелі, 139 кВт). У грудні вранці й увечері ряди частково затінюють один одного (виставте «Зима» в 3D), річні втрати 3–5%.</li>
+      <li><b>Техзона на півночі</b> (смуга 8 м): контейнер ASIC, інвертори, АКБ — нічого не кидає тінь на панелі.</li>
+      <li><b>Проходи 3,8 м</b> зі сходу й заходу для техніки, миття і пожежного доступу.</li>
+    </ul>
+    <ul>
+      <li><b>Фундамент</b>: забивні або гвинтові палі 1,5–2 м, без бетону; геологія — до проєкту.</li>
+      <li><b>Кабелі</b>: DC у гофрі в траншеї 0,7 м до інверторів, AC 400 В до контейнера; лінії до 40 м, втрати &lt;1,5%.</li>
+      <li><b>Заземлення</b>: контур навколо техзони, з'єднання рам, блискавкоприймачі на контейнері.</li>
+      <li><b>Під панелями</b> — світлий щебінь: з двосторонніми панелями дає +5–8% виробітку.</li>
+      <li><b>АКБ на 322 кВт·год (H)</b> — три шафи в окремій зоні з протипожежним відступом 3 м від контейнера.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="equip"><div class="w">
+  <h2>Обладнання і як воно працює разом</h2>
+  <div class="panel scroll"><table class="stack">
+    <thead><tr><th>Вузол</th><th>Що ставимо</th><th>Навіщо</th></tr></thead>
+    <tbody>
+      <tr><td>Панелі</td><td>TOPCon 620 Вт, двосторонні</td><td>Найдешевший ват; двосторонність додає виробіток зі щебеню</td></tr>
+      <tr><td>Інвертори автономних варіантів</td><td>Гібридні 3-фазні з острівним режимом, паралель по 50 кВт</td><td>Формують власну мережу 400 В; АКБ стабілізує напругу при хмарах</td></tr>
+      <tr><td>Інвертор C</td><td>Мережевий з обмеженням експорту + інтелектуальний лічильник</td><td>Продаж надлишків у межах ТУ обленерго</td></tr>
+      <tr><td>Акумулятор</td><td>LFP-шафи по 107 кВт·год (B, H) або буфер 10–30 кВт·год</td><td>Нічний майнінг (B, H) або згладжування хмар</td></tr>
+      <tr><td>ASIC BTC</td><td>S21 XP / S21 / S19 XP або б/у S19j Pro</td><td>Прошивка з керованою потужністю — майнер іде слідом за сонцем</td></tr>
+      <tr><td>ASIC Zcash</td><td>Antminer Z15 Pro, 840 kSol/s, 2780 Вт</td><td>Алгоритм Equihash; зараз платить за кВт·год у кілька разів більше за BTC</td></tr>
+      <tr><td>Контролер</td><td>Міні-ПК або ПЛК: Modbus з інвертора → API майнерів раз на 30–60 с</td><td>Тримає навантаження = виробіток + розряд АКБ мінус резерв</td></tr>
+      <tr><td>Контейнер</td><td>20 футів, утеплений, витяжні вентилятори, фільтри G4, глушники</td><td>Охолодження, пил, шум, захист від крадіжок</td></tr>
+      <tr><td>Зв'язок</td><td>Супутниковий інтернет + резерв 4G</td><td>Пул, моніторинг, щоденний продаж</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="law"><div class="w">
+  <h2>Дозволи, земля, шум, податки</h2>
+  <div class="grid2">
+    <ul>
+      <li><b>Цільове призначення.</b> Побутова СЕС — на присадибній ділянці (02.01). Для комерційної генерації і майнінгу як бізнесу потрібні землі енергетики (14.xx) або інше погоджене призначення. Перевірте кадастровий номер в ОТГ до закупівлі.</li>
+      <li><b>Приєднання (тільки C):</b> технічні умови від оператора системи розподілу; у побутових «активних споживачів» обмежена потужність. Більше — через ФОП або ТОВ. Строк 1–4 місяці.</li>
+      <li><b>Майнінг від розетки</b> за побутовим тарифом — це не побутове споживання; постачальник може переглянути договір. Для ферми потрібен комерційний договір.</li>
+    </ul>
+    <ul>
+      <li><b>Шум — головний конфлікт із сусідами.</b> Повітряний ASIC дає 75–80 дБА, нічна норма біля житла — близько 45 дБА. Для цілодобового варіанту H це критично: потрібні глушники, відстань або гідроохолодження.</li>
+      <li><b>Податки.</b> У розрахунку закладено 23% (18% ПДФО + 5% військовий збір) з доходу від продажу. Режим оподаткування віртуальних активів перевірте у податкового консультанта.</li>
+      <li><b>Безпека.</b> LFP-шафи окремо від ASIC, автоматичне пожежогасіння, страхування, відеонагляд і сигналізація.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="steps"><div class="w">
+  <h2>Етапи: 12 тижнів до першої виплати</h2>
+  <div class="steps">
+    <div class="step"><b>Тижні 1–2</b><div>Кадастр і цільове призначення, шум до сусідів, вибір варіанту, монети й моделі ASIC, біржа для щоденного продажу.</div></div>
+    <div class="step"><b>Тижні 2–4</b><div>Проєкт: моделювання виробітку, геодезія, кабелі і захист. Для C — заявка на технічні умови.</div></div>
+    <div class="step"><b>Тижні 4–8</b><div>Закупівля панелей, інверторів, АКБ, контейнера; ASIC — з перевіркою на стенді. Палі, майданчик під контейнер і АКБ.</div></div>
+    <div class="step"><b>Тижні 8–11</b><div>Монтаж столів і панелей, траншеї, заземлення, блискавкозахист, контейнер із вентиляцією, щити.</div></div>
+    <div class="step"><b>Тижні 11–12</b><div>Пусконалагодження: прошивка, контролер потужності, пул, автоматичний продаж, моніторинг, тест у хмарний день.</div></div>
+    <div class="step"><b>Далі</b><div>Щомісяця — фільтри й огляд; двічі на рік — миття панелей; щоквартально — порівняння BTC, ZEC і продажу енергії в мережу.</div></div>
+  </div>
+</div></section>
+
+<section id="risks"><div class="w">
+  <h2>Ризики і висновок</h2>
+  <div class="grid2">
+    <ul>
+      <li><b>Hashprice BTC на історичному мінімумі</b> (~$21/PH·добу): дохід за 2026 рік упав удвічі.</li>
+      <li><b>Zcash привабливий, але мережа росте швидко:</b> у 2026 хешрейт ZEC виріс приблизно на 170%, тож дохід на кВт·год падатиме.</li>
+      <li><b>Халвінги:</b> BTC — квітень 2028, ZEC — листопад 2028; обидва видно як сходинку в таблиці по роках.</li>
+      <li><b>Сезонність:</b> грудень дає лише ~2,4% річної енергії, червень–липень — по 13%. Навіть з АКБ взимку цілодобово працювати неможливо.</li>
+      <li><b>Б/у залізо</b> дешеве, але ламається частіше; потрібен запас і ремонтник.</li>
+      <li><b>Воєнні та кримінальні ризики:</b> страхування й охорона обов'язкові.</li>
+    </ul>
+    <div>
+      <p class="verdict" id="verdict"></p>
+      <p>Будуйте СЕС як довгий актив, а майнінг розглядайте як навантаження, яке можна змінювати: майнер міняється за день, а панелі стоять 25 років. Менше дорогих ASIC на ту саму СЕС — кожен працює довше і окупається швидше.</p>
+    </div>
+  </div>
+</div></section>
+</div>
+
+<!-- ============ CALCULATOR VIEW ============ -->
+<div id="vCalc" hidden>
+<header class="hero w">
+  <h1>Калькулятор майнінгу <span>від розетки</span></h1>
+  <p class="lead" id="clead">Окупність ASIC при живленні від мережі за вашим тарифом: BTC і Zcash, прогноз на 5 років зі зростанням мережі та халвінгами.</p>
+</header>
+<section style="padding-top:0"><div class="w">
+  <div class="toolrow"><span class="note">Усі поля можна змінювати; результат перераховується одразу.</span><button type="button" class="ghost" id="resetC">↺ За замовчуванням</button></div>
+  <div class="grid2">
+    <form id="cinp" onsubmit="return false">
+      <fieldset><legend>Майнер</legend><div class="f">
+        <label>Модель ASIC<select id="cmodel"></select></label>
+        <label>Кількість, шт<input id="cqty" type="number" value="1" min="1" step="1"></label>
+        <label>Ціна 1 шт, $<input id="cprice" type="number" value="3200" step="50"></label>
+        <label>Годин роботи на добу<input id="chours" type="number" value="24" min="1" max="24" step="1"></label>
+      </div></fieldset>
+      <fieldset><legend>Електроенергія</legend><div class="f">
+        <label>Тариф, грн/кВт·год<input id="ctar" type="number" value="4.32" step="0.01"></label>
+        <label>Курс, грн за $<input id="crate" type="number" value="42.5" step="0.1"></label>
+        <label>Вимикати, коли збиток<select id="cstop"><option value="1">Так</option><option value="0">Ні</option></select></label>
+      </div>
+      <div class="chips" style="margin:12px 0 0" role="group" aria-label="Тарифи"><button data-t="4.32">Побутовий 4,32 грн</button><button data-t="8.5">Бізнес ~8,5 грн</button><button data-t="2.5">Нічний / власна генерація 2,5 грн</button></div>
+      </fieldset>
+      <fieldset><legend>Ринок</legend><div class="f">
+        <label>Курс BTC, $<input id="cbtc" type="number" value="46375" step="100"></label>
+        <label>Складність, T<input id="cdiff" type="number" value="134.68" step="0.1"></label>
+        <label>Курс BTC, %/рік<input id="cbtcg" type="number" value="15" step="1"></label>
+        <label>Складність, %/рік<input id="cdiffg" type="number" value="20" step="1"></label>
+        <label>Курс ZEC, $<input id="czec" type="number" value="670" step="5"></label>
+        <label>Хешрейт ZEC, GSol/s<input id="cznet" type="number" value="35" step="0.5"></label>
+        <label>Курс ZEC, %/рік<input id="czecg" type="number" value="0" step="1"></label>
+        <label>Хешрейт ZEC, %/рік<input id="cznetg" type="number" value="60" step="5"></label>
+        <label>Комісія пулу, %<input id="cpool" type="number" value="2" step="0.5"></label>
+        <label>Податок, %<input id="ctax" type="number" value="23" step="1"></label>
+      </div></fieldset>
+      <p class="note">Ціни нових ASIC орієнтовні — підставте ціну продавця. Побутовий тариф 4,32 грн/кВт·год діє для побутового споживання; майнінг за ним юридично ризикований.</p>
+    </form>
+    <div>
+      <div class="ckpis" id="ckpis"></div>
+      <div class="panel"><h3 style="margin-top:0">Накопичений результат, 5 років</h3><svg id="cchart" class="chart" role="img" aria-label="Графік окупності"></svg></div>
+      <div class="panel scroll" style="margin-top:12px"><table id="cmon"></table></div>
+    </div>
+  </div>
+  <h3>Усі моделі при вашому тарифі</h3>
+  <div class="panel scroll"><table id="call"></table></div>
+  <p class="note">Беззбитковий тариф — ціна електроенергії, за якої дохід майнера сьогодні дорівнює витратам на світло. Вище цієї ціни майнер працює в мінус.</p>
+</div></section>
+</div>
+
+<!-- ============ ROADMAP VIEW ============ -->
+<div id="vPlan" hidden>
+<header class="hero w">
+  <h1>План реалізації <span>з грантами і кредитами</span></h1>
+  <p class="lead">Чотири покрокові шляхи: від пробного старту за власні кошти до ФОП із грантом і пільговим кредитом. Калькулятор нижче показує, скільки треба своїх грошей і чи покриває дохід платіж за кредитом.</p>
+  <p class="verdict" style="font-size:16px">Державні гранти і кредити фінансують <b>СЕС і накопичувачі</b>, а не ASIC. Майнери купуйте за власні кошти, а кредит чи грант спрямовуйте на енергетичну частину. Умови програм змінюються постановами КМУ, тож перед поданням звірте їх у Дії, у Фонді розвитку підприємництва і в банку.</p>
+</header>
+
+<section style="padding-top:10px"><div class="w">
+  <h2>Калькулятор фінансування</h2>
+  <div class="fin">
+    <form id="finp" class="panel" onsubmit="return false">
+      <div class="f">
+        <label>Варіант проєкту<select id="fvar"></select></label>
+        <label>Шлях фінансування<select id="fpath"><option value="0">1 · Пробний старт за свої</option><option value="1">2 · Фізособа + кредит 0% на СЕС</option><option value="2" selected>3 · ФОП + кредит «5-7-9»</option><option value="3">4 · ФОП + грант + кредит</option></select></label>
+        <label>Грант, грн<input id="fgrant" type="number" value="0" step="10000"></label>
+        <label>Ставка кредиту, %<input id="frate" type="number" value="5" step="0.5"></label>
+        <label>Строк кредиту, років<input id="fterm" type="number" value="5" min="1" max="10" step="1"></label>
+        <label>Власний внесок у СЕС, %<input id="fown" type="number" value="20" step="5"></label>
+        <label>Максимум кредиту, грн<input id="fmax" type="number" value="10000000" step="10000"></label>
+      </div>
+      <p class="note" id="fnote" style="margin-bottom:0"></p>
+    </form>
+    <div>
+      <div class="ckpis" id="fkpis"></div>
+      <div class="stackbar" id="fbar"></div>
+      <div class="legend"><span><i style="background:var(--acc)"></i>власні кошти</span><span><i style="background:var(--zec)"></i>грант</span><span><i style="background:var(--cy)"></i>кредит</span></div>
+      <div class="panel scroll"><table id="ftab"></table></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>Покрокові шляхи</h2>
+  <div class="paths" id="paths"></div>
+</div></section>
+
+<section><div class="w">
+  <h2>Програми підтримки на кінець 2026 року</h2>
+  <div class="panel scroll"><table class="stack">
+    <thead><tr><th>Програма</th><th>Для кого</th><th>Що дає</th><th>Ключові умови</th><th>Де подавати</th></tr></thead>
+    <tbody>
+      <tr><td>Пільгові кредити на енергообладнання для населення</td><td>Фізособи, домогосподарства</td><td>До 480 тис. грн на 10 років, держава компенсує відсотки</td><td>Побутова СЕС на власне споживання; за повідомленнями 2026 року — 0% у перший рік, далі ставка може зрости, уточнюйте в банку</td><td>Банки-партнери програми</td></tr>
+      <tr><td>«Доступні кредити 5-7-9» — енергетичний напрям</td><td>ФОП, мікро-, малий і середній бізнес</td><td>До 10 млн грн на енергообладнання за пільговою ставкою, різницю компенсує ФРП</td><td>За даними постачальників, з червня — лише разом із накопичувачем ≥ 2,5 кВт·год на кожен кВт СЕС; застава або порука</td><td>Банки-учасники, Фонд розвитку підприємництва</td></tr>
+      <tr><td>Грант «Власна справа» / енергостійкість ФОП</td><td>ФОП і ті, хто відкриває справу; окремі умови для ветеранів, ВПО</td><td>Безповоротний грант; суми в джерелах — від 100 до 500 тис. грн, для частини категорій більше</td><td>Бізнес-план, створення робочих місць, співфінансування, звітність; майнінг як мета гранту може бути не прийнятий</td><td>Дія → Підприємництво</td></tr>
+      <tr><td>Донорські й місцеві програми</td><td>Громади, ФОП, фермери, ОСББ</td><td>Часткове покриття СЕС або накопичувачів</td><td>Конкурсні, з дедлайнами; частина програм на паузі</td><td>Сайти ОТГ, агрегатори грантів</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Ці дані зібрано з новин і довідкових сайтів станом на грудень 2026 року, а не з постанов уряду. Суми й умови в джерелах розходяться.</p>
+</div></section>
+
+<section><div class="w">
+  <h2>Документи і перевірки перед стартом</h2>
+  <ul class="check">
+    <li>Витяг з ДЗК: кадастровий номер і цільове призначення ділянки</li>
+    <li>Право власності або договір оренди на строк кредиту + 2 роки</li>
+    <li>Реєстрація ФОП або ТОВ і КВЕД (виробництво електроенергії 35.11; для майнінгу — уточнити з бухгалтером)</li>
+    <li>Група оподаткування: перевірте, чи дозволені операції з віртуальними активами</li>
+    <li>Бізнес-план із розрахунком окупності (можна взяти цифри зі сторінки)</li>
+    <li>Комерційна пропозиція постачальника СЕС з накопичувачем</li>
+    <li>Для приєднання (варіант C) — технічні умови від обленерго</li>
+    <li>Заміри шуму і лист-згода сусідів (бажано)</li>
+    <li>Договір страхування обладнання</li>
+    <li>Обраний пул і біржа для щоденного продажу</li>
+  </ul>
+</div></section>
+</div>
+
+<!-- ============ BUILD VIEW ============ -->
+<div id="vBuild" hidden>
+<header class="hero w">
+  <h1>Графік монтажу <span>і кошторис</span></h1>
+  <p class="lead" id="blead">Покроковий графік робіт і детальний кошторис з кількостями й цінами для обраного варіанту. Усе можна завантажити одним PDF.</p>
+</header>
+<section style="padding-top:0"><div class="w">
+  <form id="binp" class="panel" onsubmit="return false"><div class="f">
+    <label>Варіант проєкту<select id="bvar"></select></label>
+    <label>Дата початку<input id="bstart" type="date" value="2027-03-01"></label>
+    <label>Бригади на монтажі<select id="bcrew"><option value="1">1 бригада (4 особи)</option><option value="2" selected>2 бригади (8 осіб)</option><option value="3">3 бригади (12 осіб)</option></select></label>
+    <label>Резерв на непередбачене, %<input id="bres" type="number" value="5" step="1" min="0" max="30"></label>
+  </div></form>
+  <div class="btnrow"><button type="button" class="btn" id="pdfbtn">Завантажити PDF</button><button type="button" class="ghost" id="csvbtn">Копіювати кошторис</button><span id="pdfmsg" aria-live="polite"></span></div>
+  <div class="ckpis" id="bkpis"></div>
+  <h3>Графік робіт</h3>
+  <div class="panel scroll"><div id="gantt"></div></div>
+  <p class="note">Тривалість у календарних днях з урахуванням вихідних; роботи, що можуть іти паралельно, накладаються. Погода, доставка і погодження можуть зсунути графік на 1–3 тижні.</p>
+  <h3>Детальний кошторис</h3>
+  <div class="panel scroll"><table id="bom"></table></div>
+  <p class="note">Ціни взято з полів вкладки «Проєкт СЕС» (модулі, решта СЕС, АКБ, ASIC, приєднання); розбивку решти СЕС на статті зроблено за типовими частками для наземних СЕС в Україні. Курс — з тієї ж вкладки.</p>
+</div></section>
+<div id="pdfdoc" aria-hidden="true"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const MF=[2.6,4.3,8,11,13,13.2,13.5,12.4,9.2,6.6,3.3,2.4],MS=MF.reduce((a,b)=>a+b,0);
+const DL=[8.3,9.9,11.8,13.8,15.6,16.5,16,14.5,12.5,10.5,8.8,7.9];
+const PK=[.6,.7,.78,.82,.82,.8,.8,.82,.8,.75,.62,.55];
+const DAYS=[31,28,31,30,31,30,31,31,30,31,30,31];
+const MON=['Січ','Лют','Бер','Кві','Тра','Чер','Лип','Сер','Вер','Жов','Лис','Гру'];
+const MOD={
+  xp:{n:'Antminer S21 XP',hr:270,u:'TH',w:3645,p:3200,coin:'btc'},
+  s21pro:{n:'Antminer S21 Pro',hr:234,u:'TH',w:3510,p:2500,coin:'btc'},
+  s21:{n:'Antminer S21',hr:200,u:'TH',w:3500,p:1700,coin:'btc'},
+  m60s:{n:'Whatsminer M60S',hr:186,u:'TH',w:3441,p:1500,coin:'btc'},
+  s19xp:{n:'Antminer S19 XP',hr:141,u:'TH',w:3031,p:600,coin:'btc'},
+  s19kpro:{n:'Antminer S19k Pro',hr:120,u:'TH',w:2760,p:350,coin:'btc'},
+  s19j:{n:'Antminer S19j Pro (б/у)',hr:104,u:'TH',w:3068,p:150,coin:'btc'},
+  z15p:{n:'Antminer Z15 Pro',hr:840,u:'kSol',w:2780,p:6900,coin:'zec'},
+  z15:{n:'Antminer Z15',hr:420,u:'kSol',w:1510,p:2200,coin:'zec'}};
+const SOLAR_KEYS=['xp','s21','s19xp','s19j','z15p'];
+const COIN={btc:{t:'BTC',col:'#ff9f1c'},zec:{t:'ZEC',col:'#ffd60a'}};
+const VAR=[
+  {id:'A',name:'Денний острів',tag:'Автономна СЕС, майнінг лише вдень',rows:3,cols:28,bat:30,asicKw:65,col:'#ff9f1c',
+   desc:'Без підключення до мережі. Гібридні інвертори формують власну мережу, буферний АКБ згладжує хмари, контролер веде потужність ASIC слідом за сонцем.'},
+  {id:'B',name:'Сонце + акумулятор',tag:'Майнінг увечері й уночі',rows:3,cols:28,bat:215,asicKw:45,col:'#00f0ff',
+   desc:'Як A, плюс дві LFP-шафи по 107 кВт·год. Менше ASIC, але вони працюють довше — надлишок дня йде у вечір.'},
+  {id:'C',name:'Мережевий гібрид',tag:'Максимум панелей + продаж у мережу',rows:4,cols:28,bat:0,asicKw:40,grid:true,col:'#9aa4c7',
+   desc:'Ділянка заповнена повністю. Енергія йде туди, де дорожче: у мережу до ліміту експорту або в ASIC. Майнери забирають пік понад ліміт.'},
+  {id:'D',name:'Пробний старт',tag:'Мінімальний бюджет',rows:1,cols:24,bat:10,asicKw:18,col:'#b388ff',
+   desc:'Один короткий ряд, кілька ASIC і малий буфер. Перевірка шуму, автоматики і виробітку перед великими вкладеннями.'},
+  {id:'E',name:'Б/у залізо',tag:'Дешеві S19j Pro + 10% запасу',rows:3,cols:28,bat:30,asicKw:70,model:'s19j',col:'#ff4d6d',
+   desc:'СЕС як у A, але з б/у S19j Pro по ~$150 з перевіркою. Ефективність гірша, зате залізо коштує в десятки разів менше.'},
+  {id:'F',name:'Zcash',tag:'20 × Z15 Pro, лише вдень',rows:3,cols:28,bat:30,asicKw:55,model:'z15p',col:'#ffd60a',
+   desc:'СЕС як у A, майнери Z15 Pro на алгоритмі Equihash. Кіловат-година в ZEC приносить у кілька разів більше, ніж у BTC, але 20 майнерів дорогі й працюють лише в пік сонця.'},
+  {id:'G',name:'Zcash економ',tag:'8 × Z15 Pro, довга робота кожного',rows:3,cols:28,bat:30,asicKw:22,model:'z15p',col:'#c6ff3d',
+   desc:'Та сама СЕС, але лише 8 Z15 Pro. Сонця вистачає, щоб кожен працював на повну від ранку до вечора, тому залізо окупається швидше, хоча частина енергії в полудень втрачається.'},
+  {id:'H',name:'Zcash 24/7 з АКБ',tag:'4 ряди + 322 кВт·год, робота вночі',rows:4,cols:28,bat:322,asicKw:17,model:'z15p',col:'#ff2bd6',
+   desc:'139 кВт панелей і три LFP-шафи. 6 Z15 Pro з квітня по вересень працюють 20–22 години на добу, а в ясні дні цілодобово: денний надлишок заряджає АКБ, вночі майнери живляться від неї. Взимку — лише кілька годин.'}];
+let sel=0,P,R=[];
+try{const s=localStorage.getItem('solarmine3-sel');if(s!==null&&VAR[+s])sel=+s}catch(e){}
+
+const num=id=>parseFloat($(id).value)||0;
+const usd=n=>(n<0?'−$':'$')+Math.round(Math.abs(n)).toLocaleString('uk-UA');
+const usd2=n=>(n<0?'−$':'$')+Math.abs(n).toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2});
+const k$=n=>(n<0?'−$':'$')+(Math.abs(n)/1000).toLocaleString('uk-UA',{maximumFractionDigits:1})+' тис.';
+const fx=(n,d=0)=>n.toLocaleString('uk-UA',{maximumFractionDigits:d,minimumFractionDigits:d});
+const sn=n=>`<span class="${n<0?'neg':''}">${usd(n)}</span>`;
+const esc0=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const short=n=>n.replace('Antminer ','');
+const coinTag=mk=>{const c=COIN[MOD[mk].coin];return`<span class="tag" style="color:${c.col};border:1px solid ${c.col};box-shadow:0 0 8px ${c.col}55">${c.t}</span>`};
+
+$('model').innerHTML=['xp','s21','s19xp'].map(k=>`<option value="${k}">${MOD[k].n} — ${(MOD[k].w/MOD[k].hr).toFixed(1)} Дж/TH</option>`).join('');
+
+function readP(){return{btc:num('btc'),diff:num('diff')||1,fees:num('fees')/100,btcg:num('btcg')/100,diffg:num('diffg')/100,
+  zec:num('zec'),znet:num('znet')||1,zecg:num('zecg')/100,znetg:num('znetg')/100,
+  pool:num('pool')/100,xfee:num('xfee')/100,strat:parseFloat($('strat').value),rate:num('rate')||1,model:$('model').value,
+  aprice:num('aprice'),uprice:num('uprice'),zprice:num('zprice'),panelw:num('panelw')||620,yld:num('yld'),pvw:num('pvw'),bos:num('bos'),
+  batc:num('batc'),gridc:num('gridc'),pe:num('pe'),expl:num('expl'),tax:num('tax')/100,years:Math.max(1,Math.min(15,Math.round(num('years'))||7))}}
+
+const priceOf=(mk,p)=>mk==='s19j'?p.uprice:mk==='z15p'?p.zprice:mk===p.model?p.aprice:MOD[mk].p;
+// coins per unit per day and coin price at month t (0 = Jan 2027)
+function coinDay(mk,p,t){
+  const m=MOD[mk],y=t/12;
+  if(m.coin==='btc'){const H=p.diff*(1+p.diffg)**y*1e12*4294967296/600,sub=t<15?3.125:1.5625;
+    return{c:m.hr*1e12*144*(sub+3.125*p.fees)/H,pr:p.btc*(1+p.btcg)**y}}
+  const N=p.znet*(1+p.znetg)**y*1e9;
+  return{c:m.hr*1e3*1152*(t<22?1.25:.625)/N,pr:p.zec*(1+p.zecg)**y}}
+const coinsKWh=(mk,p,t)=>coinDay(mk,p,t).c/(MOD[mk].w*.024)*(1-p.pool);
+const valKWh=(mk,p,t)=>{const d=coinDay(mk,p,t);return d.c*d.pr/(MOD[mk].w*.024)*(1-p.pool)};
+
+function build(v,p,mk,none){
+  const m=MOD[mk],price=priceOf(mk,p);
+  const panels=v.rows*v.cols*2,kwp=panels*p.panelw/1000,ac=kwp*.85;
+  const units=none?0:Math.max(1,Math.round(v.asicKw/(m.w/1000))),M=units*m.w/1000,spare=Math.ceil(units*(mk==='s19j'?.1:0));
+  const items=[['Сонячні модулі: '+panels+' × '+p.panelw+' Вт',kwp*1000*p.pvw],['Палі, кріплення, інвертори, кабелі, монтаж',kwp*1000*p.bos]];
+  if(v.bat)items.push(['Акумулятори LFP '+v.bat+' кВт·год',v.bat*p.batc]);
+  if(units){items.push([m.n+' × '+units+(spare?' + '+spare+' запасних':''),(units+spare)*price]);
+    items.push(['Контейнер, вентиляція, розподіл живлення',(v.id==='D'?2500:5000)+units*150])}
+  if(v.grid)items.push(['Приєднання до мережі, лічильник',p.gridc]);
+  items.push(['Огорожа, відеонагляд, блискавкозахист, проєкт, зв\'язок',v.id==='D'?2500:6000]);
+  const capex=items.reduce((a,b)=>a+b[1],0);
+  return{v,m,mk,price,panels,kwp,ac,units,spare,M,items,capex,pv:kwp*1000*(p.pvw+p.bos),asic:(units+spare)*price};
+}
+
+const cache={};
+function day(b,p,mode,pk,L){
+  const dt=.1,cap=b.v.bat,lo=cap*.1,M=b.M,X=b.v.grid?p.expl:0;let soc=lo;const r={mine:0,exp:0,cut:0,pv:0};
+  for(let t=dt/2;t<L;t+=dt){
+    const pv=Math.min(pk*b.kwp*Math.sin(Math.PI*t/L)**2,b.ac);r.pv+=pv*dt;let mine,ex=0,rest;
+    if(b.v.grid&&mode==='exp'){ex=Math.min(pv,X);mine=Math.min(pv-ex,M);rest=pv-ex-mine}
+    else{mine=Math.min(pv,M);rest=pv-mine;if(b.v.grid){ex=Math.min(rest,X);rest-=ex}}
+    if(cap){
+      if(rest>0){const ch=Math.min(rest,(cap-soc)/(dt*.95));soc+=ch*dt*.95;rest-=ch}
+      else if(mine<M){const d=Math.min(M-mine,(soc-lo)*.95/dt);soc-=d*dt/.95;mine+=d}}
+    r.mine+=mine*dt;r.exp+=ex*dt;r.cut+=rest*dt}
+  if(cap)r.mine+=Math.min((soc-lo)*.95,M*(24-L));
+  return r}
+function sim(b,p,mode){
+  const key=[b.kwp,b.M,b.ac,b.v.bat,!!b.v.grid,p.yld,p.expl,mode].join();
+  if(cache[key])return cache[key];
+  const out=[];
+  for(let m=0;m<12;m++){
+    const Ed=p.yld*MF[m]/MS/DAYS[m],Ec=PK[m]*DL[m]/2,r=Ed/Ec;let sc=1,f,ck;
+    if(r>=1){sc=r;f=1;ck=1}else if(r>=.25){f=(r-.25)/.75;ck=.25}else{f=0;ck=r}
+    const d1=day(b,p,mode,PK[m]*sc,DL[m]),d2=day(b,p,mode,PK[m]*sc*ck,DL[m]),o={};
+    for(const k of['mine','exp','cut','pv'])o[k]=DAYS[m]*(f*d1[k]+(1-f)*d2[k]);
+    out.push(o)}
+  return cache[key]=out}
+
+// s: share of coins sold each day (1 = daily, 0 = hold)
+function econ(v,p,mk,none,s=p.strat){
+  const b=build(v,p,mk,none);
+  const sA=sim(b,p,'mine'),sB=v.grid?sim(b,p,'exp'):null;
+  const opex=600+.01*b.pv+.05*b.asic+.005*b.capex+(v.grid?300:0);
+  let cash=-b.capex,kept=0,pay=null;const ser=[-b.capex],yrs=[],mon=[];
+  for(let t=0;t<180;t++){
+    const cm=t%12,Y=Math.floor(t/12),d=coinDay(mk,p,t),ck=coinsKWh(mk,p,t),vm=ck*d.pr;
+    let e=sA[cm],rm=e.mine*vm,re=e.exp*p.pe;
+    if(sB){const e2=sB[cm];if(e2.mine*vm+e2.exp*p.pe>rm+re){e=e2;rm=e2.mine*vm;re=e2.exp*p.pe}}
+    if(none)rm=0;
+    const coins=none?0:e.mine*ck,sold=coins*s*d.pr*(1-p.xfee);kept+=coins*(1-s);
+    const net=sold+re-opex/12,tx=net>0?net*p.tax:0;cash+=net-tx;
+    const pos=cash+kept*d.pr*(1-p.xfee)*(1-p.tax);
+    if(t<12)mon.push(e);
+    if(!yrs[Y])yrs[Y]={rm:0,re:0,op:0,tx:0,net:0,pos:0,coins:0,kept:0,vk:0};
+    const a=yrs[Y];a.rm+=rm;a.re+=re;a.op+=opex/12;a.tx+=tx;a.net+=net-tx;a.pos=pos;a.coins+=coins;a.kept=kept;a.vk+=vm/12;
+    if(pay===null&&pos>=0)pay=(t+1)/12;
+    ser.push(pos)}
+  const e1=mon.reduce((a,x)=>({mine:a.mine+x.mine,exp:a.exp+x.exp,cut:a.cut+x.cut,pv:a.pv+x.pv}),{mine:0,exp:0,cut:0,pv:0});
+  return{b,opex,pay,ser,yrs,mon,y1:yrs[0],e1,util:b.M?e1.mine/(b.M*8760):0,vm0:valKWh(mk,p,0)}}
+
+const payTxt=x=>x===null?'понад 15 р.':fx(x,1)+' р.';
+const key=x=>x.pay!==null?x.pay:100-x.ser[180]/1e6;
+const bestOf=a=>a.reduce((b,x,i)=>key(x)<key(a[b])?i:b,0);
+const mkOf=(v,p)=>v.model||p.model;
+
+function drawLines(svg,series,n,labels,xlab){
+  const W=svg.clientWidth||800,H=320,pl=64,pr=34,pt=14,pb=30;
+  const all=series.flatMap(x=>x.s.slice(0,n+1));let lo=Math.min(...all,0),hi=Math.max(...all,0);if(hi-lo<1)hi=lo+1;
+  const X=t=>pl+t/n*(W-pl-pr),Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+  let g='';const step=Math.pow(10,Math.floor(Math.log10((hi-lo)/4)));const st=[1,2,5,10].map(s=>s*step).find(s=>(hi-lo)/s<=6);
+  for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" class="${Math.abs(v)<1e-6?'cz':'cg'}"/><text x="${pl-8}" y="${Y(v)+4}" class="ct" text-anchor="end">${k$(v).replace(' тис.','k')}</text>`;
+  xlab.forEach(([t,l])=>g+=`<text x="${X(t)}" y="${H-8}" class="ct" text-anchor="middle">${l}</text>`);
+  series.forEach(x=>{const pts=x.s.slice(0,n+1).map((v,t)=>X(t).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
+    g+=`<polyline fill="none" stroke="${x.c}" stroke-width="${x.w}" stroke-linejoin="round" stroke-linecap="round" opacity="${x.o}" style="filter:drop-shadow(0 0 ${x.w>2?5:2}px ${x.c})" points="${pts}"/>`;
+    if(labels)g+=`<text x="${X(n)+6}" y="${Y(x.s[n])+4}" fill="${x.c}" font-size="13" font-weight="700">${x.l}</text>`});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g}
+
+function render(){
+  P=readP();const p=P;R=VAR.map(v=>econ(v,p,mkOf(v,p)));
+  const r=R[sel],v=VAR[sel],b=r.b,coin=COIN[b.m.coin];
+  document.querySelectorAll('.yrs').forEach(e=>e.textContent=p.years);
+  const vb=valKWh(p.model,p,0),vz=valKWh('z15p',p,0),best=bestOf(R);
+  $('kpis').innerHTML=[
+    ['Курс BTC',usd(p.btc),'hashprice $'+fx(coinDay('xp',p,0).c/270*1000*p.btc,1)+'/PH·добу','btc'],
+    ['Курс ZEC',usd(p.zec),'мережа '+fx(p.znet,1)+' GSol/s','zec'],
+    ['1 кВт·год у '+short(MOD[p.model].n),'$'+fx(vb,3),fx(vb*p.rate,2)+' грн','btc'],
+    ['1 кВт·год у Z15 Pro','$'+fx(vz,3),fx(vz*p.rate,2)+' грн','zec'],
+    ['1 кВт·год у мережу','$'+fx(p.pe,3),fx(p.pe*p.rate,2)+' грн','cy'],
+    ['Найкращий варіант',VAR[best].id+' · '+payTxt(R[best].pay),VAR[best].name,'mg']
+  ].map(k=>`<div class="kpi ${k[3]}"><small>${k[0]}</small><b>${k[1]}</b><i>${k[2]}</i></div>`).join('');
+  $('lead').innerHTML=`Наземна СЕС до 139 кВт на 1600 м². Кіловат-година сонця сьогодні приносить <b>$${fx(vb,3)}</b> у біткоїн-майнері, <b>$${fx(vz,3)}</b> у Zcash-майнері і <b>$${fx(p.pe,3)}</b> при продажу в мережу. Найшвидше окупається варіант <b>${VAR[best].id} «${VAR[best].name}»</b>.`;
+  $('vtabs').innerHTML=VAR.map((x,i)=>`<button aria-pressed="${i===sel}" data-v="${i}"><i style="background:${x.col};box-shadow:0 0 8px ${x.col}"></i>${x.id} · ${x.name}</button>`).join('');
+  $('side').innerHTML=`<h3>${v.id} · ${v.name}</h3>${coinTag(b.mk).replace('class="tag"','class="coin"')}
+    <dl><dt>Панелі</dt><dd>${b.panels} шт · ${fx(b.kwp,1)} кВт</dd>
+    <dt>Інвертори</dt><dd>${fx(b.ac,0)} кВт</dd>
+    <dt>АКБ</dt><dd>${v.bat?v.bat+' кВт·год':'немає'}</dd>
+    <dt>ASIC</dt><dd>${b.units} × ${short(b.m.n)}</dd>
+    <dt>Навантаження</dt><dd>${fx(b.M,1)} кВт</dd>
+    <dt>Робота ASIC, год/добу</dt><dd>≈${fx(r.util*24,1)} · лип. ${fx(r.mon[6].mine/31/b.M,0)} · груд. ${fx(r.mon[11].mine/31/b.M,0)}</dd>
+    <dt>Мережа</dt><dd>${v.grid?'експорт до '+p.expl+' кВт':'автономно'}</dd>
+    <dt>Вкладення</dt><dd>${usd(b.capex)}</dd>
+    <dt>Чистий потік, 1-й рік</dt><dd>${sn(r.y1.net)}</dd></dl>
+    <small class="note">Окупність</small><div class="pay">${payTxt(r.pay)}</div><p>${v.desc}</p>`;
+  $('cards').innerHTML=R.map((x,i)=>{const B=x.b,V=VAR[i];return`<button class="card" aria-pressed="${i===sel}" data-v="${i}">
+    <div class="top"><span class="note" style="color:${V.col}">Варіант ${V.id}</span>${coinTag(B.mk)}</div><h3>${V.name}</h3><span class="note">${V.tag}</span>
+    <dl><dt>СЕС</dt><dd>${fx(B.kwp,1)} кВт</dd>
+    <dt>ASIC</dt><dd>${B.units} × ${short(B.m.n).replace(' (б/у)','')}</dd>
+    <dt>АКБ</dt><dd>${V.bat?V.bat+' кВт·год':'—'}</dd>
+    <dt>Вкладення</dt><dd>${usd(B.capex)}</dd>
+    <dt>Дохід 1-й рік</dt><dd>${usd(x.y1.rm+x.y1.re)}</dd>
+    <dt>Робота ASIC</dt><dd>≈${fx(x.util*24,1)} год/добу</dd>
+    <dt>Окупність</dt><dd class="big">${payTxt(x.pay)}</dd></dl></button>`}).join('');
+  const pos=R.map(x=>x.ser[p.years*12]),mx=Math.max(...pos.map(Math.abs),1);
+  $('cmpbars').innerHTML=R.map((x,i)=>`<div class="bar"><span>${VAR[i].id} · ${VAR[i].name}</span><div class="t"><span style="width:${Math.abs(pos[i])/mx*100}%;background:${pos[i]<0?'var(--neg)':'var(--cy)'};box-shadow:0 0 10px ${pos[i]<0?'var(--neg)':'var(--cy)'}"></span></div><span class="v ${pos[i]<0?'neg':'pos'}">${k$(pos[i])}</span></div>`).join('');
+  const cmx=Math.max(...R.map(x=>x.b.capex));
+  $('capbars').innerHTML=R.map((x,i)=>`<div class="bar"><span>${VAR[i].id} · ${VAR[i].name}</span><div class="t"><span style="width:${x.b.capex/cmx*100}%;background:${VAR[i].col};box-shadow:0 0 10px ${VAR[i].col}"></span></div><span class="v">${k$(x.b.capex)}</span></div>`).join('');
+  $('dtitle').textContent=`Кошторис: ${v.id} · ${v.name}`;
+  $('capex').innerHTML=`<thead><tr><th>Стаття</th><th>$</th><th>грн</th></tr></thead><tbody>`+
+    b.items.map(it=>`<tr><td>${it[0]}</td><td>${usd(it[1])}</td><td>${fx(it[1]*p.rate)}</td></tr>`).join('')+
+    `<tr class="tot"><td>Разом вкладення</td><td>${usd(b.capex)}</td><td>${fx(b.capex*p.rate)}</td></tr>`+
+    `<tr><td>Експлуатація на рік: зв'язок, обслуговування, ремонт ASIC 5%, страхування</td><td>${usd(r.opex)}</td><td>${fx(r.opex*p.rate)}</td></tr></tbody>`;
+  const mm=Math.max(...r.mon.map(s=>s.pv),1);
+  $('months').innerHTML=r.mon.map((s,i)=>`<div class="mrow"><span>${MON[i]}</span><div class="t"><span style="width:${s.mine/mm*100}%;background:var(--acc)"></span><span style="width:${s.exp/mm*100}%;background:var(--cy)"></span><span style="width:${s.cut/mm*100}%;background:#3a4466"></span></div><span class="v">${fx(s.pv/1000,1)} МВт·год</span></div>`).join('');
+  const e=r.e1;
+  $('enote').textContent=`За рік: виробіток ${fx(e.pv/1000,1)} МВт·год; у ASIC ${fx(e.mine/1000,1)}, у мережу ${fx(e.exp/1000,1)}, втрачено ${fx(e.cut/1000,1)}. ASIC працюють на ${fx(r.util*100,0)}% цілодобової потужності (≈${fx(r.util*24,1)} год/добу).`;
+  let rows='';for(let y=0;y<p.years;y++){const a=r.yrs[y];rows+=`<tr><td>${2027+y}</td><td>$${fx(a.vk,3)}</td><td>${fx(a.coins,coin.t==='BTC'?3:1)} ${coin.t}</td><td>${usd(a.rm)}</td><td>${usd(a.re)}</td><td>${usd(-a.op)}</td><td>${usd(-a.tx)}</td><td>${sn(a.net)}</td><td>${fx(a.kept,coin.t==='BTC'?3:1)}</td><td>${sn(a.pos)}</td></tr>`}
+  $('ytab').innerHTML=`<thead><tr><th>Рік</th><th>$ за кВт·год у ASIC</th><th>Намайнено</th><th>Вартість монет</th><th>Продаж енергії</th><th>Експлуатація</th><th>Податок</th><th>Грошовий потік</th><th>Монет на руках</th><th>Позиція з вкладенням</th></tr></thead><tbody>${rows}</tbody>`;
+  // daily
+  const d0=coinDay(b.mk,p,0),ck0=coinsKWh(b.mk,p,0),avgK=e.mine/365,dc=avgK*ck0,dv=dc*d0.pr*(1-p.xfee);
+  const jun=r.mon[5].mine/30,dec=r.mon[11].mine/31;
+  $('dailyk').innerHTML=[
+    ['Середній день',fx(dc,coin.t==='BTC'?5:3)+' '+coin.t,usd(dv)+' після комісій','cy'],
+    ['Червневий день',usd(jun*ck0*d0.pr*(1-p.xfee)),fx(jun,0)+' кВт·год у ASIC','zec'],
+    ['Грудневий день',usd(dec*ck0*d0.pr*(1-p.xfee)),fx(dec,0)+' кВт·год у ASIC','mg']
+  ].map(k=>`<div class="kpi ${k[3]}"><small>${k[0]}</small><b>${k[1]}</b><i>${k[2]}</i></div>`).join('');
+  const st=[[1,'Продавати щодня'],[.5,'50/50'],[0,'Тримати все']].map(([s,n])=>({n,s,x:econ(v,p,b.mk,false,s)}));
+  $('stab').innerHTML=`<thead><tr><th>Стратегія для ${v.id}</th><th>Через ${p.years} р.</th><th>Окупність</th></tr></thead><tbody>`+
+    st.map(o=>`<tr class="${o.s===p.strat?'on':''}"><td>${o.n}${o.s===p.strat?' (обрана)':''}</td><td>${sn(o.x.ser[p.years*12])}</td><td>${payTxt(o.x.pay)}</td></tr>`).join('')+'</tbody>';
+  const dm=Math.max(...r.mon.map((s,i)=>s.mine/DAYS[i]),1);
+  $('dmonths').innerHTML=r.mon.map((s,i)=>{const k=s.mine/DAYS[i];return`<div class="mrow"><span>${MON[i]}</span><div class="t"><span style="width:${k/dm*100}%;background:${coin.col};box-shadow:0 0 8px ${coin.col}"></span></div><span class="v">${usd(k*ck0*d0.pr*(1-p.xfee))}/день</span></div>`}).join('');
+  // asic table
+  const al=SOLAR_KEYS.map(k=>({k,x:econ(v,p,k)})),bi=bestOf(al.map(o=>o.x)),no=v.grid?econ(v,p,b.mk,true):null;
+  $('atab').innerHTML=`<thead><tr><th>Модель</th><th>Монета</th><th>Ефективність</th><th>Шт</th><th>Залізо</th><th>$ за кВт·год</th><th>Потік 1-й рік</th><th>Через ${p.years} р.</th><th>Окупність</th></tr></thead><tbody>`+
+    al.map((o,i)=>{const M=MOD[o.k];return`<tr class="${o.k===b.mk?'on':''}"><td>${M.n}${o.k===b.mk?' (активна)':''}</td><td>${COIN[M.coin].t}</td><td>${fx(M.w/M.hr,1)} Дж/${M.u}</td><td>${o.x.b.units+o.x.b.spare}</td><td>${usd(o.x.b.asic)}</td><td>$${fx(o.x.vm0,3)}</td><td>${sn(o.x.y1.net)}</td><td>${sn(o.x.ser[p.years*12])}</td><td class="${i===bi?'best':''}">${payTxt(o.x.pay)}</td></tr>`}).join('')+
+    (no?`<tr><td>Без ASIC — лише продаж у мережу</td><td>—</td><td>—</td><td>0</td><td>$0</td><td>$${fx(p.pe,3)}</td><td>${sn(no.y1.net)}</td><td>${sn(no.ser[p.years*12])}</td><td>${payTxt(no.pay)}</td></tr>`:'')+'</tbody>';
+  const bm=al[bi],cn=econ(VAR[2],p,p.model,true);
+  $('verdict').innerHTML=`За поточних цифр найшвидше окупається варіант <b>${VAR[best].id} «${VAR[best].name}»</b> — ${payTxt(R[best].pay)}. На сонці варіанту ${v.id} найвигідніше залізо — <b>${MOD[bm.k].n}</b> (${payTxt(bm.x.pay)}). СЕС варіанту C без майнерів, лише з продажем у мережу, окупається за ${payTxt(cn.pay)}.`;
+  $('clegend').innerHTML=VAR.map(x=>`<span><i style="background:${x.col};box-shadow:0 0 6px ${x.col}"></i>${x.id} · ${x.name}</span>`).join('');
+  drawChart();scheme(r);
+  if(window.rebuild3d)rebuild3d();
+  try{localStorage.setItem('solarmine3-sel',sel);localStorage.setItem('solarmine3-inp',JSON.stringify([...document.querySelectorAll('#inp input,#inp select,#cinp input,#cinp select')].map(e=>[e.id,e.value])))}catch(e){}
+}
+function drawChart(){if(!R.length)return;const n=P.years*12;
+  drawLines($('chart'),R.map((x,i)=>({s:x.ser,c:VAR[i].col,w:i===sel?3.4:1.6,o:i===sel?1:.7,l:VAR[i].id})),n,true,Array.from({length:P.years+1},(_,y)=>[y*12,2027+y]))}
+const chartRO=new ResizeObserver(drawChart);chartRO.observe($('chart'));
+
+function scheme(r){
+  const v=r.b.v,b=r.b,box=(x,y,w,h,t,s)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" class="sv-b"/><text x="${x+w/2}" y="${y+h/2-(s?3:-5)}" class="sv-t" text-anchor="middle">${t}</text>${s?`<text x="${x+w/2}" y="${y+h/2+14}" class="sv-s" text-anchor="middle">${s}</text>`:''}`;
+  const ln=(d,c)=>`<path d="${d}" class="${c}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const strings=Math.max(1,Math.round(b.panels/18));
+  let s=`<svg viewBox="0 0 920 370" role="img" aria-label="Однолінійна схема варіанту ${v.id}">`;
+  s+=`<text x="10" y="22" class="sv-s">Варіант ${v.id}: ${v.name} — жовтим DC, рожевим AC 400 В, пунктиром керування</text>`;
+  for(let i=0;i<3;i++)s+=`<rect x="20" y="${60+i*42}" width="110" height="30" rx="8" class="sv-pv"/>`;
+  s+=`<text x="75" y="200" class="sv-t" text-anchor="middle">${b.panels} × ${P.panelw} Вт</text><text x="75" y="216" class="sv-s" text-anchor="middle">${strings} стрінгів по ~18</text>`;
+  for(let i=0;i<3;i++)s+=ln(`M130 ${75+i*42} H180`,'sv-dc');
+  s+=box(180,60,110,114,'DC-щит','запобіжники, ПЗІП')+ln('M290 117 H340','sv-dc');
+  s+=box(340,80,140,74,v.grid?'Мережевий інвертор':'Гібридні інвертори',fx(b.ac,0)+' кВт AC');
+  if(v.bat)s+=ln('M410 154 V230','sv-dc')+box(350,230,120,56,'АКБ LFP',v.bat+' кВт·год');
+  s+=ln('M480 117 H540','sv-ac')+`<line x1="540" x2="540" y1="60" y2="300" class="sv-bus"/><text x="548" y="316" class="sv-s">шина AC 400 В</text>`;
+  if(v.grid)s+=ln('M540 70 H600','sv-ac')+box(600,40,130,56,'Лічильник','ліміт '+P.expl+' кВт')+ln('M730 68 H780','sv-ac')+box(780,40,120,56,'Мережа ОСР','ТП 10/0,4 кВ');
+  s+=ln('M540 180 H600','sv-ac')+box(600,150,120,60,'Щит контейнера','автомати, PDU')+ln('M720 180 H760','sv-ac');
+  const show=Math.min(b.units,6);for(let i=0;i<show;i++)s+=`<rect x="${760+(i%3)*50}" y="${140+Math.floor(i/3)*40}" width="42" height="30" rx="8" class="sv-b"/><text x="${781+(i%3)*50}" y="${160+Math.floor(i/3)*40}" class="sv-s" text-anchor="middle">ASIC</text>`;
+  s+=`<text x="835" y="240" class="sv-t" text-anchor="middle">${b.units} × ${short(b.m.n).replace(' (б/у)','')}</text><text x="835" y="256" class="sv-s" text-anchor="middle">${fx(b.M,1)} кВт · ${COIN[b.m.coin].t}</text>`;
+  s+=box(600,290,150,56,'Контролер','Modbus → API ASIC')+ln('M600 318 H420 V'+(v.bat?286:154),'sv-d')+ln('M750 318 H835 V262','sv-d');
+  s+=box(780,300,120,46,'Інтернет','пул + біржа')+'</svg>';
+  $('scheme').innerHTML=s;
+  $('schemeNotes').innerHTML=[
+    'Стрінги по ~18 панелей: ≈890 В холостого ходу, у мороз до ~960 В — у межах входу інвертора 1000–1100 В. Кожен стрінг через запобіжник у DC-щиті з ПЗІП.',
+    v.grid?`Мережевий інвертор синхронізується з мережею; лічильник не дає видати більше ${P.expl} кВт — надлишок автоматично йде в ASIC.`:'Гібридні інвертори в острівному режимі самі тримають 400 В / 50 Гц, тому АКБ (хоч мінімальний) обов\'язковий.',
+    v.bat>=200?`Вночі ASIC живляться від АКБ ${v.bat} кВт·год; контролер тримає мінімальний заряд 10% і вимикає майнери, коли запас вичерпано.`:`Контролер раз на 30–60 с читає потужність СЕС${v.bat?' і заряд АКБ':''} та задає ASIC ціль потужності; при хмарі спершу знижує частоту, потім вимикає частину майнерів.`,
+    'Захист: автомат і ПЗВ на кожну лінію ASIC (кабель 3×4 мм² на майнер), заземлення TN-S, блискавкозахист рам і контейнера.'].map(n=>`<li>${n}</li>`).join('');
+}
+
+// ---------- calculator from the socket ----------
+$('cmodel').innerHTML=['btc','zec'].map(c=>`<optgroup label="${COIN[c].t}">`+Object.entries(MOD).filter(([k,m])=>m.coin===c).map(([k,m])=>`<option value="${k}">${m.n} — ${m.hr} ${m.u}/s, ${m.w} Вт</option>`).join('')+'</optgroup>').join('');
+function readC(){return{btc:num('cbtc'),diff:num('cdiff')||1,fees:.011,btcg:num('cbtcg')/100,diffg:num('cdiffg')/100,zec:num('czec'),znet:num('cznet')||1,zecg:num('czecg')/100,znetg:num('cznetg')/100,
+  pool:num('cpool')/100,tax:num('ctax')/100,rate:num('crate')||1,tarU:num('ctar'),tar:num('ctar')/(num('crate')||1),hours:Math.max(1,Math.min(24,num('chours')||24)),qty:Math.max(1,Math.round(num('cqty'))||1),
+  model:$('cmodel').value,price:num('cprice'),stop:$('cstop').value==='1'}}
+function cecon(k,c,qty){
+  const m=MOD[k],price=k===c.model?c.price:m.p;let cum=-price*qty,pay=null;const ser=[cum],mon=[];
+  for(let t=0;t<60;t++){const d=coinDay(k,c,t),days=30.44;
+    const rev=d.c*d.pr*(1-c.pool)*c.hours/24*days*qty,cost=m.w/1000*c.hours*days*c.tar*qty;
+    let pr=rev-cost;const off=pr<0&&c.stop;if(off)pr=0;const tx=pr>0?pr*c.tax:0;cum+=pr-tx;ser.push(cum);mon.push({rev:off?0:rev,cost:off?0:cost,net:pr-tx,cum,off,coins:off?0:d.c*(1-c.pool)*c.hours/24*days*qty});
+    if(pay===null&&cum>=0)pay=t+1}
+  const d0=coinDay(k,c,0),be=d0.c*d0.pr*(1-c.pool)/(m.w*.024);
+  return{ser,pay,mon,be,price,rev0:d0.c*d0.pr*(1-c.pool)*c.hours/24*qty,cost0:m.w/1000*c.hours*c.tar*qty,coins0:d0.c*(1-c.pool)*c.hours/24*qty}}
+const payM=m=>m===null?'понад 5 р.':m<24?m+' міс.':fx(m/12,1)+' р.';
+let C,CX;
+function renderCalc(){
+  C=readC();const c=C,k=c.model,m=MOD[k],x=cecon(k,c,c.qty);CX=x;const prof=x.rev0-x.cost0,cn=COIN[m.coin].t;
+  $('ckpis').innerHTML=[
+    ['Дохід за добу',usd2(x.rev0),fx(x.coins0,m.coin==='btc'?6:4)+' '+cn,m.coin],
+    ['Світло за добу',usd2(x.cost0),fx(x.cost0*c.rate,0)+' грн · '+fx(m.w/1000*c.hours*c.qty,1)+' кВт·год',''],
+    ['Прибуток за добу',usd2(prof),fx(prof*c.rate,0)+' грн до податку',prof<0?'mg':'cy'],
+    ['Прибуток за місяць',usd(prof*30.44),fx(prof*30.44*c.rate,0)+' грн',prof<0?'mg':'cy'],
+    ['Окупність',payM(x.pay),'вкладення '+usd(x.price*c.qty),'cy'],
+    ['Беззбитковий тариф',fx(x.be*c.rate,2)+' грн','за кВт·год, ваш '+fx(c.tarU,2)+' грн',x.be<c.tar?'mg':'zec']
+  ].map(q=>`<div class="kpi ${q[3]}"><small>${q[0]}</small><b class="${q[0].startsWith('Прибуток')&&prof<0?'neg':''}">${q[1]}</b><i>${q[2]}</i></div>`).join('');
+  $('clead').innerHTML=`${m.n} × ${c.qty} за тарифом ${fx(c.tarU,2)} грн/кВт·год ${prof>=0?`заробляє <b>${usd2(prof)}</b> на добу`:`<b>працює в збиток ${usd2(-prof)} на добу</b>`} і ${x.pay?`окупається за <b>${payM(x.pay)}</b>`:'не окупається за 5 років'}. Прогноз враховує ріст мережі та халвінги.`;
+  drawCalc();
+  let rows='';for(let y=0;y<5;y++){const a=x.mon.slice(y*12,y*12+12);const s=f=>a.reduce((q,o)=>q+o[f],0);
+    rows+=`<tr><td>${2027+y}</td><td>${fx(s('coins'),m.coin==='btc'?5:3)} ${cn}</td><td>${usd(s('rev'))}</td><td>${usd(-s('cost'))}</td><td>${sn(s('net'))}</td><td>${a.filter(o=>o.off).length}</td><td>${sn(a[11].cum)}</td></tr>`}
+  $('cmon').innerHTML=`<thead><tr><th>Рік</th><th>Намайнено</th><th>Дохід</th><th>Світло</th><th>Чистий</th><th>Міс. вимкнено</th><th>Накопичено</th></tr></thead><tbody>${rows}</tbody>`;
+  const all=Object.keys(MOD).map(q=>({q,x:cecon(q,c,1)})).sort((a,b)=>(a.x.pay??999)-(b.x.pay??999)||b.x.ser[60]-a.x.ser[60]);
+  $('call').innerHTML=`<thead><tr><th>Модель</th><th>Монета</th><th>Ефективність</th><th>Ціна</th><th>Прибуток/добу</th><th>Беззбитк. тариф</th><th>За 5 років</th><th>Окупність</th></tr></thead><tbody>`+
+    all.map((o,i)=>{const M=MOD[o.q],pd=o.x.rev0-o.x.cost0;return`<tr class="${o.q===k?'on':''}"><td>${M.n}</td><td>${COIN[M.coin].t}</td><td>${fx(M.w/M.hr,1)} Дж/${M.u}</td><td>${usd(o.x.price)}</td><td class="${pd<0?'neg':''}">${usd2(pd)}</td><td>${fx(o.x.be*c.rate,2)} грн</td><td>${sn(o.x.ser[60])}</td><td class="${i===0&&o.x.pay?'best':''}">${payM(o.x.pay)}</td></tr>`}).join('')+'</tbody>';
+  try{localStorage.setItem('solarmine3-inp',JSON.stringify([...document.querySelectorAll('#inp input,#inp select,#cinp input,#cinp select')].map(e=>[e.id,e.value])))}catch(e){}
+}
+function drawCalc(){if(!CX)return;drawLines($('cchart'),[{s:CX.ser,c:COIN[MOD[C.model].coin].col,w:3.4,o:1,l:''}],60,false,Array.from({length:6},(_,y)=>[y*12,2027+y]))}
+const cRO=new ResizeObserver(drawCalc);cRO.observe($('cchart'));
+
+// ---------- events ----------
+document.addEventListener('click',e=>{const t=e.target.closest('[data-v]');if(t){sel=+t.dataset.v;render()}
+  const pr=e.target.closest('[data-p]');if(pr){const S={bear:[-10,15,-30,40],base:[15,20,0,60],bull:[50,25,40,80]}[pr.dataset.p];
+    ['btcg','diffg','zecg','znetg'].forEach((id,i)=>$(id).value=S[i]);
+    document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b===pr));render()}
+  const tt=e.target.closest('[data-t]');if(tt){$('ctar').value=tt.dataset.t;renderCalc()}});
+$('inp').addEventListener('input',e=>{if(e.target.id==='model')$('aprice').value=MOD[e.target.value].p;render()});
+$('cinp').addEventListener('input',e=>{if(e.target.id==='cmodel')$('cprice').value=MOD[e.target.value].p;renderCalc()});
+try{const s=JSON.parse(localStorage.getItem('solarmine3-inp')||'null');if(s)s.forEach(([id,v])=>{if($(id))$(id).value=v})}catch(e){}
+// ---------- live market data (hourly republish fills the #live block) ----------
+let SAMPLE=null,LIVE={};try{LIVE=JSON.parse($('live').textContent)}catch(e){}
+const LMAP={btc:['btc','cbtc'],diff:['diff','cdiff'],fees:['fees'],zec:['zec','czec'],znet:['znet','cznet'],rate:['rate','crate']};
+const LOK={btc:[1e3,1e7],diff:[10,5000],fees:[0,50],zec:[1,1e5],znet:[.5,5000],rate:[20,200]};
+function applyLive(L,setDefault){let n=0;for(const[k,ids]of Object.entries(LMAP)){const x=+L[k];if(isFinite(x)&&x>=LOK[k][0]&&x<=LOK[k][1]){n++;ids.forEach(id=>{const e=$(id);e.value=String(x);if(setDefault)e.defaultValue=String(x)})}}return n}
+function liveBadge(L,manual){const d=new Date(L.updated||Date.now()),age=(Date.now()-d)/36e5;
+  $('livet').innerHTML=`${manual?'Оновлено вручну':'Дані'} <b>${esc0(d.toLocaleString('uk-UA',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</b> · BTC <b>$${fx(+L.btc||0)}</b> · ZEC <b>$${fx(+L.zec||0)}</b>`;
+  $('liveb').classList.toggle('old',age>3);$('liveb').title=age>3?'Дані старші за 3 години — натисніть, щоб оновити зараз':'Автооновлення щогодини. Натисніть, щоб оновити зараз'}
+applyLive(LIVE,true);
+const VIEWS={project:['vProject','tabP'],'mining-calc':['vCalc','tabC'],roadmap:['vPlan','tabR'],build:['vBuild','tabB']};
+function show(v){for(const[k,[d,t]]of Object.entries(VIEWS)){$(d).hidden=k!==v;if(k===v)$(t).setAttribute('aria-current','page');else $(t).removeAttribute('aria-current')}
+  if(v==='mining-calc')renderCalc();else if(v==='project')drawChart();else if(v==='roadmap')renderPlan();else if(v==='build')renderBuild();}
+function route(){const h=location.hash.slice(1);show(VIEWS[h]?h:'project')}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS[h]||!h){route();scrollTo(0,0)}else{show('project');document.getElementById(h)?.scrollIntoView()}});
+// ---------- defaults ----------
+function resetForm(id){document.querySelectorAll('#'+id+' input,#'+id+' select').forEach(e=>{
+  if(e.tagName==='SELECT'){const i=[...e.options].findIndex(o=>o.defaultSelected);e.selectedIndex=i<0?0:i}else e.value=e.defaultValue})}
+$('resetP').addEventListener('click',()=>{resetForm('inp');sel=0;document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==='base'));render()});
+$('resetC').addEventListener('click',()=>{resetForm('cinp');renderCalc()});
+
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// ---------- roadmap / financing ----------
+const PATHS=[
+ {t:'Пробний старт за свої',fit:'Варіант D · ~1,5 млн грн · фізособа або ФОП',col:'#b388ff',g:0,r:0,term:1,own:100,max:0,
+  steps:[['Перевірити ділянку','витяг з ДЗК, призначення, відстань до сусідів · тиждень 1'],['Купити 48 панелей, гібридний інвертор, буфер АКБ 10 кВт·год','комерційні пропозиції від 3 постачальників · тижні 2–4'],['Купити 5 ASIC (або б/у)','перевірка на стенді, гарантія продавця'],['Змонтувати один ряд і контейнер','2–3 тижні монтажу'],['Налаштувати пул, автоматику і щоденний продаж','тест 1–2 місяці'],['Зібрати реальні цифри і вирішити, чи масштабувати','рішення після літнього сезону']],
+  pro:'Мінімальний ризик, перевірка шуму і автоматики',con:'Без пільг, мала потужність'},
+ {t:'Фізособа + кредит 0% на СЕС',fit:'СЕС на будинку чи ділянці як побутова · до 480 тис. грн',col:'#00f0ff',g:0,r:0,term:10,own:10,max:480000,
+  steps:[['Оформити побутову СЕС на присадибній ділянці','цільове призначення 02.01'],['Обрати банк-партнер програми і постачальника','кошторис на панелі, інвертор, АКБ'],['Подати заявку на кредит','паспорт, ІПН, документи на житло і ділянку'],['Змонтувати СЕС і зареєструвати її','акт введення в експлуатацію'],['ASIC купувати лише за свої кошти','кредит не можна витрачати на майнери'],['Перейти на ФОП перед розширенням','щоб масштабувати легально']],
+  pro:'Найдешевші гроші на 10 років',con:'Ліміт суми; СЕС має бути побутовою, а не для майнінг-бізнесу'},
+ {t:'ФОП + кредит «5-7-9»',fit:'Варіанти A, C, G, H · до 10 млн грн',col:'#ff9f1c',g:0,r:5,term:5,own:20,max:10000000,
+  steps:[['Зареєструвати ФОП або ТОВ','КВЕД 35.11; майнінг — погодити з бухгалтером · 1 день у Дії'],['Привести ділянку до потрібного призначення','землі енергетики 14.xx або погоджене · 1–3 міс.'],['Замовити проєкт СЕС з накопичувачем','умова програми — АКБ від 2,5 кВт·год на кВт'],['Подати пакет у банк-учасник','бізнес-план, кошторис, застава · 2–6 тижнів'],['Монтаж СЕС і АКБ за кредитні кошти, ASIC — за свої','8–12 тижнів'],['Обслуговувати кредит з доходу','щоквартальна звітність банку']],
+  pro:'Великі суми, пільгова ставка',con:'Застава, звітність, вимога до АКБ'},
+ {t:'ФОП + грант + кредит',fit:'Будь-який варіант · грант зменшує кредит',col:'#ffd60a',g:250000,r:7,term:5,own:10,max:10000000,
+  steps:[['Відкрити ФОП і підготувати бізнес-план','енергостійкість, робочі місця, співфінансування'],['Подати заявку на грант у Дії','розділ «Підприємництво» · розгляд кілька тижнів'],['Після схвалення — закупити енергообладнання з гранту','цільове використання, чеки, акти'],['Решту СЕС профінансувати кредитом «5-7-9»','грант часто зараховують як власний внесок'],['ASIC купити за свої кошти','не включати в грантовий кошторис'],['Звітувати за грантом','зазвичай рік роботи і збереження робочих місць']],
+  pro:'Частина грошей безповоротна',con:'Конкурс, звітність, майнінг може не пройти як мета'}];
+$('fvar').innerHTML=VAR.map((v,i)=>`<option value="${i}">${v.id} · ${v.name}</option>`).join('');
+$('fvar').value=String(sel);
+function applyPath(i){const P0=PATHS[i];$('fgrant').value=P0.g;$('frate').value=P0.r;$('fterm').value=P0.term;$('fown').value=P0.own;$('fmax').value=P0.max;if(i===0)$('fvar').value='3'}
+$('paths').innerHTML=PATHS.map((x,i)=>`<article class="panel path" style="border-color:${x.col}55"><span class="tag" style="color:${x.col};border:1px solid ${x.col}">Шлях ${i+1}</span><h3>${x.t}</h3><p class="fit">${x.fit}</p><ol>${x.steps.map(s=>`<li>${s[0]}<small>${s[1]}</small></li>`).join('')}</ol><div class="pc"><div><b style="color:var(--cy)">Плюси</b>${x.pro}</div><div><b style="color:var(--neg)">Мінуси</b>${x.con}</div></div><button type="button" class="ghost use" data-path="${i}">Порахувати цей шлях</button></article>`).join('');
+function renderPlan(){
+  const i=+$('fvar').value,r=R[i],b=r.b,rate=P.rate;
+  const asicU=b.items.filter(it=>/ASIC|Antminer|Whatsminer|Контейнер/.test(it[0])).reduce((a,it)=>a+it[1],0)*rate;
+  const total=b.capex*rate,energy=total-asicU;
+  const grant=Math.min(num('fgrant'),energy),ownPct=Math.min(100,Math.max(0,num('fown')))/100;
+  const credit=Math.max(0,Math.min(num('fmax'),(energy-grant)*(1-ownPct))),own=total-grant-credit;
+  const n=Math.max(1,Math.round(num('fterm')))*12,mr=num('frate')/1200,pay=credit?(mr?credit*mr/(1-(1+mr)**-n):credit/n):0;
+  const inc=r.y1.net/12*rate,left=inc-pay;
+  $('fkpis').innerHTML=[
+    ['Вартість проєкту',fx(total/1e6,2)+' млн грн',usd(b.capex),''],
+    ['Власні кошти',fx(own/1e6,2)+' млн грн','з них ASIC '+fx(asicU/1e6,2)+' млн','btc'],
+    ['Грант',fx(grant/1e3,0)+' тис. грн','безповоротно','zec'],
+    ['Кредит',fx(credit/1e6,2)+' млн грн',num('frate')+'% · '+n/12+' р.','cy'],
+    ['Платіж на місяць',fx(pay,0)+' грн','ануїтет',''],
+    ['Дохід мінус платіж',fx(left,0)+' грн/міс',left<0?'дохід не покриває кредит':'перший рік, після податку',left<0?'mg':'cy']
+  ].map(q=>`<div class="kpi ${q[3]}"><small>${q[0]}</small><b class="${q[0].startsWith('Дохід')&&left<0?'neg':''}">${q[1]}</b><i>${q[2]}</i></div>`).join('');
+  $('fbar').innerHTML=`<span style="width:${own/total*100}%;background:var(--acc)"></span><span style="width:${grant/total*100}%;background:var(--zec)"></span><span style="width:${credit/total*100}%;background:var(--cy)"></span>`;
+  let rows='',debt=credit;
+  for(let y=0;y<Math.min(10,Math.max(n/12,5));y++){const a=r.yrs[y];let paid=0,int=0;for(let m=0;m<12&&debt>0.5;m++){const it=debt*mr,pr=Math.min(debt,pay-it);int+=it;debt-=pr;paid+=pr+it}
+    const cf=a.net*rate-paid;rows+=`<tr><td>${2027+y}</td><td>${fx(a.net*rate,0)}</td><td>${fx(paid,0)}</td><td>${fx(int,0)}</td><td class="${cf<0?'neg':''}">${fx(cf,0)}</td><td>${fx(debt,0)}</td></tr>`}
+  $('ftab').innerHTML=`<thead><tr><th>Рік</th><th>Чистий дохід проєкту, грн</th><th>Платежі за кредитом</th><th>з них відсотки</th><th>Залишок у кишені</th><th>Борг на кінець року</th></tr></thead><tbody>${rows}</tbody>`;
+  $('fnote').textContent=`Грант і кредит покривають лише енергетичну частину (${fx(energy/1e6,2)} млн грн: панелі, інвертори, АКБ, монтаж, огорожа). ASIC і контейнер (${fx(asicU/1e6,2)} млн грн) — за власні кошти. Дохід береться з активної стратегії продажу та полів вкладки «Проєкт СЕС».`;
+}
+$('finp').addEventListener('input',e=>{if(e.target.id==='fpath')applyPath(+e.target.value);renderPlan()});
+$('paths').addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(!b)return;$('fpath').value=b.dataset.path;applyPath(+b.dataset.path);renderPlan();$('finp').scrollIntoView({behavior:'smooth',block:'start'})});
+
+// ---------- build schedule & estimate ----------
+$('bvar').innerHTML=VAR.map((v,i)=>`<option value="${i}">${v.id} · ${v.name}</option>`).join('');
+$('bvar').value=String(sel);
+const pd=d=>{const[y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd)};
+const dstr=d=>d.toLocaleDateString('uk-UA',{day:'2-digit',month:'2-digit',year:'numeric'});
+function addWork(d,n){const x=new Date(d);let k=0;while(k<n){x.setDate(x.getDate()+1);const w=x.getDay();if(w&&w<6)k++}return x}
+function schedule(b,crew){
+  const v=b.v,piles=v.rows*Math.ceil(v.cols*1.16/3.5+1)*2,ninv=Math.max(1,Math.ceil(b.ac/50)),cabs=v.bat>=100?Math.ceil(v.bat/107.5):v.bat?1:0;
+  const c=x=>Math.max(1,Math.ceil(x/crew));
+  // [name, workdays, dependsOn index (start after its end) or [idx, offset days after its start], color]
+  const T=[
+    ['Проєкт, геодезія, погодження',v.grid?25:15,null,'#9aa4c7'],
+    ['Закупівля і доставка обладнання',20,[0,10],'#b388ff'],
+    ['Розмітка, огорожа, техзона',c(6),0,'#00f0ff'],
+    ['Забивання паль ('+piles+' шт)',c(piles/40*2),2,'#00f0ff'],
+    ['Монтаж конструкцій ('+v.rows+' ряд.)',c(v.rows*3),[3,2],'#00f0ff'],
+    ['Монтаж панелей ('+b.panels+' шт)',c(b.panels/40),[4,2],'#00f0ff'],
+    ['Траншеї, DC/AC-кабелі',c(6),[5,1],'#ffd60a'],
+    ['Майданчик і контейнер, вентиляція',c(8),2,'#ff9f1c'],
+    ['Інвертори ('+ninv+' шт), щити'+(cabs?', АКБ':''),c(3+ninv+cabs*2),[6,0],'#ffd60a'],
+    ['Заземлення, блискавкозахист',c(3),6,'#ffd60a'],
+    ...(v.grid?[['Приєднання до мережі, лічильник',12,8,'#ff2bd6']]:[]),
+    ['ASIC: встановлення, прошивка ('+b.units+' шт)',Math.max(1,Math.ceil(b.units/8)),[8,1],'#ff9f1c'],
+    ['Пусконалагодження, тест у хмарний день',5,'last','#ff2bd6'],
+    ['Здача, документи, навчання',2,'last','#9aa4c7']];
+  const start=pd($('bstart').value||'2027-03-01'),out=[];
+  T.forEach((t,i)=>{let s;
+    if(t[2]===null)s=new Date(start);
+    else if(t[2]==='last')s=new Date(Math.max(...out.map(o=>o.e)));
+    else if(Array.isArray(t[2]))s=addWork(out[t[2][0]].s,t[2][1]);
+    else s=new Date(out[t[2]].e);
+    if(i===3||i===7)s=new Date(Math.max(s,out[1].e));      // need delivered piles / container
+    const e=addWork(s,t[1]);out.push({n:t[0],d:t[1],s,e,c:t[3]})});
+  return out}
+function ganttHTML(S,narrow){
+  const t0=S[0].s,t1=new Date(Math.max(...S.map(o=>o.e))),span=(t1-t0)/864e5||1,wk=7/span*100;
+  let h=`<div class="gantt" style="--wk:${wk}%"><div class="ghead"><span>Робота</span><div class="wk">`;
+  for(let d=0;d<=span;d+=14){const x=new Date(t0);x.setDate(x.getDate()+d);h+=`<i style="left:${d/span*100}%">${x.toLocaleDateString('uk-UA',{day:'2-digit',month:'2-digit'})}</i>`}
+  h+=`</div><span style="text-align:end">Роб. днів</span></div>`;
+  S.forEach(o=>{const l=(o.s-t0)/864e5/span*100,w=Math.max(.8,(o.e-o.s)/864e5/span*100);
+    h+=`<div class="grow"><span>${o.n}</span><div class="t" style="--wk:${wk}%"><span style="left:${l}%;width:${w}%;background:${o.c};${narrow?'':'box-shadow:0 0 8px '+o.c}" title="${dstr(o.s)} – ${dstr(o.e)}"></span></div><span class="d">${o.d} · ${o.e.toLocaleDateString('uk-UA',{day:'2-digit',month:'2-digit'})}</span></div>`});
+  return h+'</div>'}
+function bomRows(b,p,res){
+  const v=b.v,W=b.kwp*1000,f=p.bos/.27,piles=v.rows*Math.ceil(v.cols*1.16/3.5+1)*2,ninv=Math.max(1,Math.ceil(b.ac/50)),k=v.id==='D'?2500/6000:1,cb=v.id==='D'?2500:5000;
+  const rows=[
+    ['Сонячна станція'],
+    ['Модулі TOPCon '+p.panelw+' Вт','шт',b.panels,p.panelw*p.pvw],
+    ['Палі гвинтові/забивні 1,5–2 м','шт',piles,W*.025*f/piles],
+    ['Конструкції столів 2P, кріплення','кВт',b.kwp,.045*f*1000],
+    ['Інвертори гібридні/мережеві 50 кВт','шт',ninv,W*.07*f/ninv],
+    ['DC/AC кабелі, DC-щит, ПЗІП, автомати','компл.',1,W*.05*f],
+    ['Монтажні роботи СЕС','кВт',b.kwp,.06*f*1000],
+    ['Проєкт і пусконалагодження СЕС','компл.',1,W*.02*f]];
+  if(v.bat)rows.push(['Акумулятори LFP','кВт·год',v.bat,p.batc]);
+  if(b.units){rows.push(['Майнінг'],[b.m.n,'шт',b.units+b.spare,b.price],
+    ['Контейнер 20 фут, утеплення','шт',1,cb*.6],['Вентиляція, фільтри, глушники','компл.',1,cb*.4],['PDU, кабелі 3×4 мм², автомати на ASIC','шт',b.units,150])}
+  rows.push(['Ділянка і безпека']);
+  if(v.grid)rows.push(['Приєднання до мережі, лічильник','компл.',1,p.gridc]);
+  rows.push(['Огорожа 160 м, ворота','компл.',1,2800*k],['Відеонагляд і сигналізація','компл.',1,900*k],['Блискавкозахист і контур заземлення','компл.',1,800*k],['Проєкт ділянки, дозволи','компл.',1,1100*k],['Супутниковий інтернет + 4G','компл.',1,400*k]);
+  return rows}
+let BLAST=null;
+function renderBuild(){
+  const i=+$('bvar').value,r=R[i],b=r.b,p=P,crew=+$('bcrew').value,res=Math.max(0,num('bres'))/100;
+  const S=schedule(b,crew),rows=bomRows(b,p,res),sub=rows.filter(x=>x.length>1).reduce((a,x)=>a+x[2]*x[3],0),reserve=sub*res,total=sub+reserve;
+  const end=new Date(Math.max(...S.map(o=>o.e))),days=Math.round((end-S[0].s)/864e5);
+  $('bkpis').innerHTML=[['Початок',dstr(S[0].s),VAR[i].id+' · '+VAR[i].name,''],['Запуск',dstr(end),days+' календарних днів','cy'],['Кошторис',usd(total),fx(total*p.rate/1e6,2)+' млн грн з резервом','btc'],['Окупність',payTxt(r.pay),'потік 1-й рік '+usd(r.y1.net),'mg']]
+    .map(q=>`<div class="kpi ${q[3]}"><small>${q[0]}</small><b>${q[1]}</b><i>${q[2]}</i></div>`).join('');
+  $('gantt').innerHTML=ganttHTML(S);
+  let h=`<thead><tr><th>Позиція</th><th>Од.</th><th>К-сть</th><th>Ціна, $</th><th>Сума, $</th><th>Сума, грн</th></tr></thead><tbody>`;
+  rows.forEach(x=>{if(x.length===1)h+=`<tr><td colspan="6" style="color:var(--cy);font-weight:600;padding-top:14px">${x[0]}</td></tr>`;
+    else h+=`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${fx(x[2],x[2]%1?1:0)}</td><td>${fx(x[3],x[3]<10?2:0)}</td><td>${fx(x[2]*x[3])}</td><td>${fx(x[2]*x[3]*p.rate)}</td></tr>`});
+  h+=`<tr class="tot"><td colspan="4">Разом обладнання і роботи</td><td>${fx(sub)}</td><td>${fx(sub*p.rate)}</td></tr><tr><td colspan="4">Резерв на непередбачене ${fx(res*100)}%</td><td>${fx(reserve)}</td><td>${fx(reserve*p.rate)}</td></tr><tr class="tot"><td colspan="4">Усього з резервом</td><td>${fx(total)}</td><td>${fx(total*p.rate)}</td></tr><tr><td colspan="4">Експлуатація на рік</td><td>${fx(r.opex)}</td><td>${fx(r.opex*p.rate)}</td></tr></tbody>`;
+  $('bom').innerHTML=h;
+  BLAST={i,r,b,S,rows,sub,reserve,total,res,end,days};
+}
+$('binp').addEventListener('input',renderBuild);
+const loadJS=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.append(s)});
+let DLS=null;window.claude?.use?.("downloads").then(d=>{DLS=d}).catch(()=>{});
+function pdfHTML(){
+  const{i,r,b,S,rows,sub,reserve,total,res,end,days}=BLAST,p=P,V=VAR[i],e=t=>esc(String(t));
+  let t=`<h1>Сонячна майнінг-ферма на 16 сотках — варіант ${V.id} «${e(V.name)}»</h1><div class="small">Кошторис і графік монтажу · сформовано ${dstr(new Date())} · ринкові дані на 20.12.2026 · курс ${fx(p.rate,2)} грн/$</div>
+  <div class="meta"><div>СЕС<b>${fx(b.kwp,1)} кВт · ${b.panels} пан.</b></div><div>ASIC<b>${b.units} × ${e(short(b.m.n))}</b></div><div>АКБ<b>${V.bat?V.bat+' кВт·год':'—'}</b></div><div>Мережа<b>${V.grid?'експорт '+p.expl+' кВт':'автономно'}</b></div>
+  <div>Початок<b>${dstr(S[0].s)}</b></div><div>Запуск<b>${dstr(end)}</b></div><div>Кошторис<b>${usd(total)}</b></div><div>Окупність<b>${payTxt(r.pay)}</b></div></div>
+  <h2>Графік монтажу (${days} днів)</h2>${ganttHTML(S,true)}<h2>Детальний кошторис</h2><table><thead><tr><th>Позиція</th><th>Од.</th><th>К-сть</th><th>Ціна, $</th><th>Сума, $</th><th>Сума, грн</th></tr></thead><tbody>`;
+  rows.forEach(x=>{t+=x.length===1?`<tr><td colspan="6" style="font-weight:700;color:#0a5c66;padding-top:8px">${e(x[0])}</td></tr>`:`<tr><td>${e(x[0])}</td><td>${x[1]}</td><td>${fx(x[2],x[2]%1?1:0)}</td><td>${fx(x[3],x[3]<10?2:0)}</td><td>${fx(x[2]*x[3])}</td><td>${fx(x[2]*x[3]*p.rate)}</td></tr>`});
+  t+=`<tr class="tot"><td colspan="4">Разом обладнання і роботи</td><td>${fx(sub)}</td><td>${fx(sub*p.rate)}</td></tr><tr><td colspan="4">Резерв ${fx(res*100)}%</td><td>${fx(reserve)}</td><td>${fx(reserve*p.rate)}</td></tr><tr class="tot"><td colspan="4">Усього з резервом</td><td>${fx(total)}</td><td>${fx(total*p.rate)}</td></tr></tbody></table>
+  <h2>Економіка (за полями сторінки)</h2><table><tbody><tr><td>Дохід за 1-й рік</td><td>${usd(r.y1.rm+r.y1.re)}</td></tr><tr><td>Експлуатація на рік</td><td>${usd(r.opex)}</td></tr><tr><td>Чистий потік за 1-й рік після податку</td><td>${usd(r.y1.net)}</td></tr><tr><td>Позиція через ${p.years} р.</td><td>${usd(r.ser[p.years*12])}</td></tr><tr><td>Окупність</td><td>${payTxt(r.pay)}</td></tr></tbody></table>
+  <p class="small" style="margin-top:14px">Інженерна оцінка, не інвестиційна порада. Ціни орієнтовні; перед закупівлею отримайте комерційні пропозиції постачальників, проєкт СЕС і консультацію юриста та податкового консультанта.</p>`;
+  return t}
+$('pdfbtn').addEventListener('click',async()=>{
+  const msg=$('pdfmsg'),btn=$('pdfbtn');if(!BLAST)renderBuild();
+  btn.disabled=true;msg.textContent='Готую PDF…';
+  try{
+    if(!window.html2canvas)await loadJS('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    if(!window.jspdf)await loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    const el=$('pdfdoc');el.innerHTML=pdfHTML();
+    const cv=await html2canvas(el,{scale:2,backgroundColor:'#ffffff',windowWidth:794});
+    const pdf=new jspdf.jsPDF({unit:'pt',format:'a4'}),pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();
+    const pxPage=Math.floor(cv.width*ph/pw);let y=0,first=true;
+    while(y<cv.height){const h=Math.min(pxPage,cv.height-y),c=document.createElement('canvas');c.width=cv.width;c.height=h;c.getContext('2d').drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
+      if(!first)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,pw,h*pw/cv.width);first=false;y+=h}
+    el.innerHTML='';
+    const blob=pdf.output('blob'),name=`Кошторис-і-графік-варіант-${VAR[BLAST.i].id}.pdf`;
+    if(!DLS){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);msg.textContent='PDF збережено: '+name;return}
+    await DLS.save({filename:name,data:blob});msg.textContent='PDF збережено: '+name;
+  }catch(e){msg.textContent=e?.code==='declined'?'Завантаження скасовано.':e?.code==='rate_limited'?'Зачекайте кілька секунд і спробуйте знову.':e?.message==='load'?'Не вдалося завантажити бібліотеку PDF — перевірте з’єднання.':'Не вдалося створити PDF'+(e?.message?': '+e.message:'.')}
+  finally{btn.disabled=false}});
+$('csvbtn').addEventListener('click',async()=>{if(!BLAST)renderBuild();const{rows,sub,reserve,total}=BLAST,p=P;
+  const lines=['Позиція\tОд.\tК-сть\tЦіна $\tСума $\tСума грн',...rows.map(x=>x.length===1?x[0]:[x[0],x[1],fx(x[2],1),fx(x[3],2),fx(x[2]*x[3]),fx(x[2]*x[3]*p.rate)].join('\t')),`Разом\t\t\t\t${fx(sub)}\t${fx(sub*p.rate)}`,`Резерв\t\t\t\t${fx(reserve)}\t${fx(reserve*p.rate)}`,`Усього\t\t\t\t${fx(total)}\t${fx(total*p.rate)}`];
+  try{await navigator.clipboard.writeText(lines.join('\n'));$('pdfmsg').textContent='Кошторис скопійовано — вставте в Excel або Google Таблиці.'}catch(e){$('pdfmsg').textContent='Буфер обміну недоступний у цьому перегляді.'}});
+
+liveBadge(LIVE);
+async function directLive(){const j=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}),o=Object.assign({},LIVE);let n=0;
+  const g=async(k,f)=>{try{const x=+(await f());if(isFinite(x)&&x>0){o[k]=x;n++}}catch(e){}};
+  await Promise.all([g('btc',async()=>Math.round((await j('https://mempool.space/api/v1/prices')).USD)),
+    g('diff',async()=>((await j('https://mempool.space/api/v1/mining/hashrate/3d')).currentDifficulty/1e12).toFixed(2)),
+    g('zec',async()=>(await j('https://api.coingecko.com/api/v3/simple/price?ids=zcash&vs_currencies=usd')).zcash.usd),
+    g('znet',async()=>((await j('https://api.blockchair.com/zcash/stats')).data.hashrate_24h/1e9).toFixed(1)),
+    g('rate',async()=>(await j('https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=USD&json'))[0].rate)]);
+  if(n<3)throw 0;o.updated=new Date().toISOString();return o}
+$('liveb').addEventListener('click',async()=>{
+  const b=$('liveb');if(b.disabled)return;
+  {b.disabled=true;$('livet').textContent='Оновлюю курси…';
+  try{const L=await directLive();if(applyLive(L,false)<5)throw 0;LIVE=L;liveBadge(L,true);render();renderCalc();if(!$('vPlan').hidden)renderPlan();if(!$('vBuild').hidden)renderBuild()}
+  catch(e){liveBadge(LIVE);$('livet').textContent='Не вдалося оновити зараз — спробуйте пізніше'}
+  finally{b.disabled=false}return}
+  b.disabled=true;$('livet').textContent='Шукаю свіжі дані…';
+  try{const rr=await SAMPLE([{role:'user',content:'Знайди в інтернеті поточні значення: курс біткоїна в USD; поточна складність мережі Bitcoin у трильйонах (T); курс Zcash (ZEC) в USD; хешрейт мережі Zcash у GSol/s; офіційний курс НБУ гривні до долара США. Відповідай лише JSON-об\'єктом {"btc":число,"diff":число,"zec":число,"znet":число,"rate":число} без пояснень.'}],{webSearch:true,cache:false,modelTier:'default'});const mm=String(rr&&rr.text||'').match(/\{[\s\S]*\}/),v=mm?JSON.parse(mm[0]):null;
+    const L=Object.assign({},LIVE,v||{},{updated:new Date().toISOString()});
+    if(applyLive(L,false)<3)throw new Error('мало даних');LIVE=L;liveBadge(L,true);render();renderCalc();if(!$('vPlan').hidden)renderPlan();if(!$('vBuild').hidden)renderBuild()}
+  catch(e){liveBadge(LIVE);$('livet').textContent='Не вдалося оновити зараз — спробуйте пізніше'}
+  finally{b.disabled=false}});
+
+render();renderCalc();route();
+
+// ---------- 3D ----------
+function init3d(){
+  if(!window.THREE||!THREE.OrbitControls){$('loadmsg').textContent='3D-модель не завантажилась — перевірте з’єднання.';return}
+  $('loadmsg').remove();
+  const el=$('view'),labels=$('labels');
+  const ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
+  el.insertBefore(ren.domElement,labels);
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0x0a1230);scene.fog=new THREE.Fog(0x0a1230,70,200);
+  const cam=new THREE.PerspectiveCamera(40,1,.5,600);cam.position.set(26,30,36);
+  const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.maxPolarAngle=1.48;ctl.minDistance=12;ctl.maxDistance=150;ctl.enableDamping=true;
+  const hemi=new THREE.HemisphereLight(0x9fdcff,0x1a1030,.55);scene.add(hemi);
+  const sun=new THREE.DirectionalLight(0xfff0e0,1.1);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+  Object.assign(sun.shadow.camera,{left:-32,right:32,top:32,bottom:-32,near:1,far:200});sun.shadow.bias=-.0005;scene.add(sun,sun.target);
+  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.8},o));
+  const NE=c=>new THREE.MeshBasicMaterial({color:c});
+  const box=(w,h,d,mat,x,y,z,g)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;(g||scene).add(m);return m};
+  const plane=(w,d,c,x,y,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),M(c));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);m.receiveShadow=true;scene.add(m)};
+  plane(400,400,0x0b1124,0,0,0);plane(40,40,0x1b2a3a,0,.02,0);plane(40,8,0x262c3c,0,.03,-16);
+  const grid=new THREE.GridHelper(200,100,0x00f0ff,0x00f0ff);grid.material.transparent=true;grid.material.opacity=.07;grid.position.y=.01;scene.add(grid);
+  // neon plot outline
+  const pts=[[-20,-20],[20,-20],[20,20],[-20,20],[-20,-20]].map(([x,z])=>new THREE.Vector3(x,.06,z));
+  scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x00f0ff})));
+  const fm=M(0x2a3550,{metalness:.6,roughness:.4}),glow=NE(0x00f0ff);
+  for(let i=-20;i<=20;i+=2.5)for(const [x,z] of [[i,-20],[i,20],[-20,i],[20,i]]){if(z===-20&&Math.abs(x)<2)continue;box(.08,2,.08,fm,x,1,z)}
+  for(const h of [.3,1.9]){const g=h>1?glow:fm;box(40,.04,.04,g,0,h,20);box(.04,.04,40,g,-20,h,0);box(.04,.04,40,g,20,h,0);box(18,.04,.04,g,-11,h,-20);box(18,.04,.04,g,11,h,-20)}
+  let dyn=null,LB=[];
+  const panelGeo=new THREE.BoxGeometry(1.13,.04,2.37),panelMat=M(0x14244f,{metalness:.5,roughness:.22,emissive:0x061a3a});
+  const lbl=(t,x,y,z,c)=>LB.push({p:new THREE.Vector3(x,y,z),t,c});
+  window.rebuild3d=function(){
+    if(dyn){scene.remove(dyn);dyn.traverse(o=>{if(o.geometry&&o.geometry!==panelGeo)o.geometry.dispose()})}
+    dyn=new THREE.Group();scene.add(dyn);LB=[];
+    const r=R[sel],v=r.b.v,th=30*Math.PI/180,half=2.4,hc=.6+half*Math.sin(th);
+    const frame=M(0x8892a6,{metalness:.7,roughness:.35}),dark=NE(0xff2bd6);
+    const inst=new THREE.InstancedMesh(panelGeo,panelMat,v.rows*v.cols*2);inst.castShadow=inst.receiveShadow=true;
+    const d=new THREE.Object3D();let k=0;
+    for(let row=0;row<v.rows;row++){
+      const zc=15-row*8,len=v.cols*1.16;
+      for(let c=0;c<v.cols;c++)for(let q=0;q<2;q++){const sl=(q-.5)*2.4;d.position.set((c-(v.cols-1)/2)*1.16,hc-sl*Math.sin(th),zc+sl*Math.cos(th));d.rotation.set(th,0,0);d.updateMatrix();inst.setMatrixAt(k++,d.matrix)}
+      for(let x=-len/2+.5;x<=len/2;x+=3.5)for(const sl of[-1.9,1.9]){const h=hc-sl*Math.sin(th)-.05;box(.1,h,.1,frame,x,h/2,zc+sl*Math.cos(th),dyn)}
+      box(len,.05,.05,glow,0,hc+2.4*Math.sin(th)+.03,zc-2.4*Math.cos(th),dyn);
+      lbl(`Ряд ${row+1}: ${v.cols*2} панелей · ${fx(v.cols*2*P.panelw/1000,1)} кВт`,len/2-2,hc+2.2,zc);
+      const tl=Math.max(.5,zc-2.5+14);box(.12,.04,tl,dark,-len/2-1,.05,-14+tl/2,dyn);
+    }
+    inst.instanceMatrix.needsUpdate=true;dyn.add(inst);
+    const cx=-11,cz=-16.5,ccol=r.b.m.coin==='zec'?0xffd60a:0xff9f1c;
+    box(6.06,2.59,2.44,M(0x1a2036,{roughness:.5,metalness:.4}),cx,1.3,cz,dyn);
+    box(6.1,.08,2.48,NE(ccol),cx,2.62,cz,dyn);box(6.1,.08,2.48,NE(ccol),cx,.04,cz,dyn);
+    for(let i=0;i<5;i++)box(.7,.12,.05,NE(0x00f0ff),cx-2.4+i*1.2,1.5,cz+1.23,dyn);
+    for(let i=0;i<3;i++){const f=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,.3,20),M(0x56606b));f.position.set(cx-2+i*2,2.8,cz);f.castShadow=true;dyn.add(f)}
+    lbl(`Контейнер: ${r.b.units} × ${short(r.b.m.n)} · ${COIN[r.b.m.coin].t}`,cx,3.5,cz);
+    const ninv=Math.max(1,Math.ceil(r.b.ac/50));
+    for(let i=0;i<ninv;i++){box(.7,1,.3,M(0xdde3ee),(i-(ninv-1)/2)*1.1,1.3,-15.2,dyn);box(.5,.05,.02,NE(0x00f0ff),(i-(ninv-1)/2)*1.1,1.55,-15.04,dyn)}
+    box(Math.max(1.6,ninv*1.1),.1,.1,frame,0,1.9,-15.2,dyn);for(const s of[-1,1])box(.08,1.9,.08,frame,s*Math.max(.8,ninv*.55),.95,-15.2,dyn);
+    lbl(`Інвертори ${fx(r.b.ac,0)} кВт`,0,2.5,-15);
+    if(v.bat>=100){const n=Math.ceil(v.bat/107.5);for(let i=0;i<n;i++){box(1.1,2.3,1.4,M(0x1a2036,{metalness:.4}),4.5+i*1.6,1.15,-16.5,dyn);box(.08,1.9,.02,NE(0x00f0ff),4.5+i*1.6,1.15,-15.79,dyn)}lbl(`АКБ LFP ${v.bat} кВт·год`,4.5+(n-1)*.8,2.9,-16.5)}
+    else if(v.bat){box(.7,1.1,.3,M(0x1a2036),2.6,1.2,-15.2,dyn);box(.05,.8,.02,NE(0x00f0ff),2.6,1.2,-15.04,dyn);lbl(`Буфер АКБ ${v.bat} кВт·год`,2.6,2.2,-15.2)}
+    if(v.grid){const pole=new THREE.Mesh(new THREE.CylinderGeometry(.15,.2,9,10),M(0x5a6070));pole.position.set(18,4.5,-21.5);pole.castShadow=true;dyn.add(pole);
+      box(1.4,1.6,1,M(0x3a4258),18,6,-21,dyn);box(.6,.9,.3,M(0xdde3ee),16,1.1,-19.6,dyn);
+      box(16,.04,.12,NE(0xff2bd6),8,.05,-15.6,dyn);lbl(`Приєднання, експорт до ${P.expl} кВт`,17,7.5,-21)}
+    box(11,.04,.12,dark,-5.5,.05,-15.6,dyn);
+    lbl('Пн',0,.5,-23,1);lbl('Пд',0,.5,23,1);lbl('Ділянка 40 × 40 м · 16 соток',-14,2.6,20);
+    place();
+  };
+  const tmp=new THREE.Vector3();
+  function place(){
+    if($('vProject').hidden)return;
+    const W=el.clientWidth,H=el.clientHeight;let html='';
+    for(const l of LB){tmp.copy(l.p).project(cam);if(tmp.z>1)continue;const x=(tmp.x+1)/2*W,y=(1-tmp.y)/2*H;if(x<-50||x>W+50||y<0||y>H+20)continue;
+      html+=`<div class="lb${l.c?' c':''}" style="transform:translate(${x.toFixed(0)}px,${y.toFixed(0)}px) translate(-50%,-100%)">${l.t}</div>`}
+    labels.innerHTML=html}
+  function setSun(){
+    const dec=parseFloat($('season').value)*Math.PI/180,h=parseFloat($('hour').value),H=(h-12)*15*Math.PI/180,lat=50*Math.PI/180;
+    const e=-Math.cos(dec)*Math.sin(H),n=Math.cos(lat)*Math.sin(dec)-Math.sin(lat)*Math.cos(dec)*Math.cos(H),u=Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(H);
+    const hh=Math.floor(h),mm=Math.round((h-hh)*60);$('hourv').textContent=`${hh}:${String(mm).padStart(2,'0')} · сонце ${fx(Math.max(0,Math.asin(u)*180/Math.PI),0)}°`;
+    if(u>0){sun.position.set(e*80,u*80,-n*80);sun.intensity=.3+1.0*Math.min(1,u*2.2);hemi.intensity=.55;scene.background.setHex(0x0e1a3d)}
+    else{sun.intensity=0;hemi.intensity=.22;scene.background.setHex(0x04060f)}
+    scene.fog.color.copy(scene.background)}
+  function size(){const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);ren.domElement.style.width=w+'px';ren.domElement.style.height=h+'px';cam.aspect=w/h;cam.updateProjectionMatrix()}
+  const viewRO=new ResizeObserver(size);viewRO.observe(el);size();
+  $('season').addEventListener('input',setSun);$('hour').addEventListener('input',setSun);setSun();
+  rebuild3d();
+  (function loop(){requestAnimationFrame(loop);if($('vProject').hidden)return;ctl.update();ren.render(scene,cam);place()})();
+}
+init3d();
+}
+</script>
+</body>
+</html>
